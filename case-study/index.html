@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NinjaToolKit v9: the case study</title>
-<meta name="description" content="A technical case study of NinjaToolKit v9.0.2: an AI harness for managed Windows Server estates and WatchGuard firewalls that reads each server whole, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
+<meta name="description" content="A technical case study of NinjaToolKit v9.0.3: an AI harness for managed Windows Server estates and WatchGuard firewalls that reads each server whole, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
 <link rel="stylesheet" href="../assets/base.css">
 <style>
 .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 16px 40px;
@@ -76,11 +76,11 @@ footer { border-top: 1px solid var(--line); padding: 26px 40px 40px; color: var(
 <aside><div class="label">Contents</div><ol><li><a href="#1-at-a-glance">1. At a glance</a></li><li><a href="#2-summary">2. Summary</a></li><li><a href="#3-the-problem-and-the-constraints-that-shaped-the-design">3. The problem, and the constraints that shaped the design</a></li><li><a href="#4-the-system-in-one-picture">4. The system in one picture</a></li><li><a href="#5-data-engineering-an-estate-in-one-record">5. Data engineering: an estate in one record</a></li><li><a href="#6-deterministic-first-the-check-catalogue">6. Deterministic first: the check catalogue</a></li><li><a href="#7-the-firewall-pillar">7. The firewall pillar</a></li><li><a href="#8-agents-and-the-standing-watch">8. Agents and the standing watch</a></li><li><a href="#9-the-harness">9. The harness</a></li><li><a href="#10-one-loop-end-to-end-a-worked-run">10. One loop, end to end: a worked run</a></li><li><a href="#11-the-operators-surface">11. The operator&#x27;s surface</a></li><li><a href="#12-the-audits-client-deliverables-from-the-same-record">12. The audits: client deliverables from the same record</a></li><li><a href="#13-operating-it">13. Operating it</a></li><li><a href="#14-how-it-was-proved">14. How it was proved</a></li><li><a href="#15-how-it-was-built">15. How it was built</a></li><li><a href="#16-what-is-not-proved-yet">16. What is not proved yet</a></li><li><a href="#17-five-disciplines-one-system">17. Five disciplines, one system</a></li><li><a href="#18-lessons">18. Lessons</a></li><li><a href="#19-glossary">19. Glossary</a></li></ol></aside>
 <main>
 <header class="hero">
-  <div class="label">The case study, NinjaToolKit v9.0.2, November 2026</div>
+  <div class="label">The case study, NinjaToolKit v9.0.3, November 2026</div>
   <h1><span>A model reads the whole server.</span><span>Code holds it to the evidence.</span><span>An engineer decides every change.</span></h1>
   <p>NinjaToolKit is an audit and remediation platform for managed Windows Server estates and WatchGuard firewalls. I designed it, built it and released it. This is how it works, everything it does, and how each claim was measured.</p>
   <p>It is private company software, so this study describes its architecture and method without its source. Every example, and every screen in <a href="../film/index.html">the film</a>, runs on an estate that does not exist, kept small so every step can be followed; the product was built against a real estate of 189 captured servers and 54 firewall exports.</p>
-  <div class="meta"><span><b>Ryan Haig</b> Forward Deployed Engineer</span><span>About 26,000 words, 19 sections, 13 figures</span><span>Every figure measured at the v9.0.2 tag</span></div>
+  <div class="meta"><span><b>Ryan Haig</b> Forward Deployed Engineer</span><span>About 26,000 words, 19 sections, 13 figures</span><span>Every figure measured at the v9.0.3 tag</span></div>
 </header>
 <section class="minute" aria-label="In one minute">
 <div class="label">In one minute</div>
@@ -88,7 +88,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 40px 40px; color: var(
 and one paste at a time, and the judgment lives in their heads.</p>
 <p><strong>What I built.</strong> NinjaToolKit v9, which I designed, built and shipped, working with Claude as an engineering partner
 since March 2026: an audit and remediation platform that puts a frontier model on production infrastructure without
-trusting a word it says. v9.0.2 is the current release.</p>
+trusting a word it says. v9.0.3 is the current release.</p>
 <p><strong>What it does.</strong> It reads a PowerShell collector's capture of every server, every firewall's configuration export and
 live telemetry from its own agents into one record, and 179 deterministic checks judge all of it at no cost. Claude
 Opus then reads each server's entire output in one call. A second pass files that prose into typed items, and code
@@ -100,10 +100,11 @@ part of it, in 24 of 50 cases; working the way I do at my desk, frontier model f
 system around that result.</p>
 <p><strong>The safety model.</strong> A model's words are testimony, not instructions. Code checks every quote against the evidence
 and proves every script read-only, and every change waits for a named engineer.</p>
-<p><strong>The proof.</strong> 6,145 tests passing at v9.0.2, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
+<p><strong>The proof.</strong> 6,215 tests passing at v9.0.3, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
 soak with 80,161 requests and no error. 318 of 318 audit fields held to the facts on the real model. Every element path
-that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Three releases in
-three days: every defect my own runs of the shipped build turned up was fixed with a test that fails without the fix.</p>
+that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Four releases in
+twelve days: every defect my own runs and reviews of the shipped build turned up was fixed with a test that fails
+without the fix.</p>
 <p><strong>The cost.</strong> A whole read of a large server costs $2.03, or $0.97 by batch. Every deterministic step costs nothing.</p>
 </section>
 <h2 id="1-at-a-glance"><span class="n">1</span>At a glance</h2>
@@ -125,15 +126,15 @@ three days: every defect my own runs of the shipped build turned up was fixed wi
 </tr>
 <tr>
 <td><strong>Release</strong></td>
-<td>v9.0.2, 20 November 2026, on v9.0.1 and v9.0.0 of the two days before. v9 is a rebuild: nothing of the v8 code is left in the tree.</td>
+<td>v9.0.3, 30 November 2026, on v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree.</td>
 </tr>
 <tr>
 <td><strong>Size</strong></td>
-<td>139,481 lines of Python in 609 files across eleven layers; 32,354 lines of JavaScript and 10,251 of CSS as files; a 4,165-line PowerShell collector.</td>
+<td>140,405 lines of Python in 610 files across eleven layers; 32,542 lines of JavaScript and 10,282 of CSS as files; a 4,165-line PowerShell collector.</td>
 </tr>
 <tr>
 <td><strong>Tests</strong></td>
-<td>6,145 passing, 39 skipped, none failed, in 670 files (118,265 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product.</td>
+<td>6,215 passing, 39 skipped, none failed, in 678 files (120,410 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product.</td>
 </tr>
 <tr>
 <td><strong>Deterministic checks</strong></td>
@@ -165,7 +166,7 @@ three days: every defect my own runs of the shipped build turned up was fixed wi
 </tr>
 <tr>
 <td><strong>History</strong></td>
-<td>6,546 commits since 6 March 2026; 63 version tags; 111 numbered design decisions; 38 research files.</td>
+<td>6,585 commits since 6 March 2026; 64 version tags; 112 numbered design decisions; 38 research files.</td>
 </tr>
 <tr>
 <td><strong>Built against</strong></td>
@@ -582,7 +583,9 @@ screen widths; and the evening v9.0.0 was released I ran it end to end with the 
 That run, and the filming that followed it, found four defects no test had caught. They were fixed, each with a test
 that fails on v9.0.0, and shipped as v9.0.1 the next morning. Filming v9.0.1 found one more, and checking the Job's
 documents two more; all three were fixed in v9.0.2 the day after, with the firewall pillar completed and 6,145 tests
-green. A release process that finds its own defects within hours is the point of having one.</p>
+green. Ten days later I had the shipped v9.0.2 reviewed end to end, read-only, and the candidate reviewed again
+before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). A release
+process that finds its own defects is the point of having one.</p>
 <hr />
 <h2 id="3-the-problem-and-the-constraints-that-shaped-the-design"><span class="n">3</span>The problem, and the constraints that shaped the design</h2>
 <h3 id="31-the-work-as-it-is-actually-done">3.1 The work as it is actually done</h3>
@@ -737,7 +740,7 @@ the program installed on a client's server shares nothing with the office applic
 <p>Structure is held by ratchets, not by intention. A test counts database connections opened outside the store, model
 SDK imports outside the one client, threads started outside the scheduler, environment reads outside configuration,
 script blobs inside Python strings, files over 1,000 lines and functions over 150. Each count may fall and may never
-rise. At v9.0.2 the largest module is 999 lines.</p>
+rise. At v9.0.3 the largest module is 998 lines.</p>
 <figure class="fig" id="fig-layers"><div class="scroll"><svg viewBox="0 0 960 406" role="img" aria-label="The eleven layers and their sizes"><text x="24" y="34" class="fl" text-anchor="start">Eleven layers, lines of Python</text><text x="936" y="34" class="fl" text-anchor="end">imports go down, never up</text><text x="24" y="66" class="fn" text-anchor="start">web</text><rect x="150" y="57" width="470" height="9" style="fill:var(--ink3);opacity:0.85"/><text x="630" y="66" class="fn" text-anchor="start" style="fill:var(--ink2)">35,989</text><text x="690" y="66" class="fs" text-anchor="start">pages, the hub, the agents&#x27; listener</text><text x="24" y="96" class="fn" text-anchor="start">operate</text><rect x="150" y="87" width="144.765" height="9" style="fill:var(--ink3);opacity:0.50"/><text x="304.765" y="96" class="fn" text-anchor="start" style="fill:var(--ink2)">11,085</text><text x="690" y="96" class="fs" text-anchor="start">the loop, the watch, the gate inbox</text><text x="24" y="126" class="fn" text-anchor="start">audits</text><rect x="150" y="117" width="97.5809" height="9" style="fill:var(--ink3);opacity:0.45"/><text x="257.581" y="126" class="fn" text-anchor="start" style="fill:var(--ink2)">7,472</text><text x="690" y="126" class="fs" text-anchor="start">the record as two client audits</text><text x="24" y="156" class="fn" text-anchor="start">ai</text><rect x="150" y="147" width="191.57" height="9" style="fill:var(--ink3);opacity:0.55"/><text x="351.57" y="156" class="fn" text-anchor="start" style="fill:var(--ink2)">14,669</text><text x="690" y="156" class="fs" text-anchor="start">the one client, the engine, the read, filing</text><text x="24" y="186" class="fn" text-anchor="start">remediate</text><rect x="150" y="177" width="54.615" height="9" style="fill:var(--ink3);opacity:0.41"/><text x="214.615" y="186" class="fn" text-anchor="start" style="fill:var(--ink2)">4,182</text><text x="690" y="186" class="fs" text-anchor="start">scripts, the read-only proof, the gate hook</text><text x="24" y="216" class="fn" text-anchor="start">judge</text><rect x="150" y="207" width="390.624" height="9" style="fill:var(--ink3);opacity:0.77"/><text x="550.624" y="216" class="fn" text-anchor="start" style="fill:var(--ink2)">29,911</text><text x="690" y="216" class="fs" text-anchor="start">179 checks, exposure, compliance</text><text x="24" y="246" class="fn" text-anchor="start">ingest</text><rect x="150" y="237" width="230.54" height="9" style="fill:var(--ink3);opacity:0.60"/><text x="390.54" y="246" class="fn" text-anchor="start" style="fill:var(--ink2)">17,653</text><text x="690" y="246" class="fs" text-anchor="start">one reader per source</text><text x="24" y="276" class="fn" text-anchor="start">domain</text><rect x="150" y="267" width="34.7123" height="9" style="fill:var(--ink3);opacity:0.39"/><text x="194.712" y="276" class="fn" text-anchor="start" style="fill:var(--ink2)">2,658</text><text x="690" y="276" class="fs" text-anchor="start">the models, no I/O</text><text x="24" y="306" class="fn" text-anchor="start">store</text><rect x="150" y="297" width="149.166" height="9" style="fill:var(--ink3);opacity:0.51"/><text x="309.166" y="306" class="fn" text-anchor="start" style="fill:var(--ink2)">11,422</text><text x="690" y="306" class="fs" text-anchor="start">one schema, one writer</text><text x="24" y="336" class="fn" text-anchor="start">core</text><rect x="150" y="327" width="25.7012" height="9" style="fill:var(--ink3);opacity:0.38"/><text x="185.701" y="336" class="fn" text-anchor="start" style="fill:var(--ink2)">1,968</text><text x="690" y="336" class="fs" text-anchor="start">config, clock, scheduler, certificates</text><line x1="920" y1="54" x2="920" y2="338" class="hl" style="stroke:var(--ink3);"/><path d="M920 344 l-4 -7 h8 z" style="fill:var(--ink3)"/><line x1="24" y1="362" x2="936" y2="362" class="hl"/><text x="24" y="388" class="fn" text-anchor="start">agent</text><rect x="150" y="379" width="31.8653" height="9" style="fill:var(--tele);opacity:.7"/><text x="191.865" y="388" class="fn" text-anchor="start" style="fill:var(--ink2)">2,440</text><text x="690" y="388" class="fs" text-anchor="start">its own build: imports core and domain only</text></svg></div><figcaption>Measured at the v9.0.2 tag: 139,481 lines in 609 files. A test reads the import graph on every run and refuses an import that goes up the stack or round in a cycle. The agent shares nothing with the office application but the record contract.</figcaption></figure>
 
 <h3 id="42-the-runtime">4.2 The runtime</h3>
@@ -2489,8 +2492,9 @@ of it. The log, the screen trail and the model calls carry the same action ID, s
 </tr>
 </tbody>
 </table></div>
-<p>These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, and v9.0.2 the page stamp, the Job
-documents and the firewall's page, each walked in its own build.</p>
+<p>These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, v9.0.2 the page stamp, the Job
+documents and the firewall's page, and v9.0.3 how the pages say what waits and how both audits word a value, each
+walked in its own build.</p>
 <hr />
 <h2 id="14-how-it-was-proved"><span class="n">14</span>How it was proved</h2>
 <h3 id="141-five-kinds-of-evidence">14.1 Five kinds of evidence</h3>
@@ -2499,14 +2503,14 @@ documents and the firewall's page, each walked in its own build.</p>
 <tr>
 <th>Evidence</th>
 <th>What it is</th>
-<th>At v9.0.2</th>
+<th>At v9.0.3</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>The suite</strong></td>
 <td>Tests by behavior, run in batches</td>
-<td>6,145 passed, 39 skipped, 0 failed, in 670 files</td>
+<td>6,215 passed, 39 skipped, 0 failed, in 678 files</td>
 </tr>
 <tr>
 <td><strong>Standing harnesses</strong></td>
@@ -2526,11 +2530,11 @@ documents and the firewall's page, each walked in its own build.</p>
 <tr>
 <td><strong>The walk</strong></td>
 <td>The built program, from an empty folder, with real mouse input, pictured and read</td>
-<td>Every release, from an empty folder; v9.0.2's with no restart anywhere</td>
+<td>Every release, from an empty folder; v9.0.3's with the AI off and on, at desk and phone widths</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Why fewer tests than v8.</strong> The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,145
+<p><strong>Why fewer tests than v8.</strong> The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,215
 because it is a different build: one schema, eleven layers with imports one way, and one reader per source, so each
 test exercises a real path through more of the system. Tests that only read source text were retired by the ratchet in
 section 14.2. The proof that the rebuild lost nothing is the 140-ability ledger, not the test count: every v8 capability
@@ -2648,6 +2652,63 @@ site audit, then that firewall's newer export written over its row, and a second
 removed route; a Job's three documents on a copy of a real record, against the stand-in. That walk found one fault the
 tests had not: a writer that wrote its own findings part anyway still had it printed. The report's page now never
 prints one, and the fix went into the release commit.</p>
+<h3 id="147-v903-two-reviews-of-the-shipped-program">14.7 v9.0.3: two reviews of the shipped program</h3>
+<p>v9.0.3 was released on 30 November. It adds no feature. Ten days after v9.0.2 I had the shipped program reviewed end
+to end and read-only, used the way a junior technician would use it: every page and tab at four widths, the main
+buttons with the AI off, both audits as a client reads them, on a phone. Its findings were fixed as one plan, each
+with a test that fails on v9.0.2. Then the candidate was reviewed again before it shipped, by walking one path whole
+in the built program on a server no agent reports from, which is how most offices start. The defects that matter most
+were in releases already shipped:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>In</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today stopped loading once one fix was approved while another still waited, on a server with no agent</td>
+<td>v9.0.2</td>
+<td>The list of what waits was sorted by a key that held a number for one kind of card and a word for the other, and the two do not compare</td>
+<td>One key of one shape, and a test that puts both cards on the page</td>
+</tr>
+<tr>
+<td>One client's question about an account was merged into another client's waiting question about an account of the same name</td>
+<td>v9.0.2</td>
+<td>A question already waiting was matched by its subject alone</td>
+<td>A question belongs to its client and is matched within it</td>
+</tr>
+<tr>
+<td>A site audit's drawer of failed logons said "None failed logons" for every account</td>
+<td>v9.0.0 on</td>
+<td>The audit read the count under a name the parser never writes. The test for "no None in a client's copy" looked only for a table cell that said None and nothing else</td>
+<td>The count the capture holds. The test now reads every client's copy for any value printed as a program spells it</td>
+</tr>
+<tr>
+<td>A firewall audit's result and its three buttons vanished two seconds after the audit finished</td>
+<td>v9.0.2</td>
+<td>A page is drawn again when its record moves, and the audit's own run moves it; the panel that held the result was inside what is drawn again</td>
+<td>An open panel is put back as it stood, tested by running the page's own script</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third row was found after the release commit had been built. The routine crawl of that build showed one line in
+an audit kept days earlier, and the release stopped there. Instead of fixing the line, both audits were measured
+across every client of two captures and all 54 firewall exports for any value printed as a program spells it. That
+measure found more of the same kind on the same root: a switch printed as True or False, a record printed with its
+field names, a list printed with its brackets, a code where a word belonged. Walking the fix in the built program
+found the fourth row. Each was fixed at its source and measured again until none was left.</p>
+<p>The suite (6,215 passed, 39 skipped, none failed, in 678 files), the harnesses and the gate ran on the final code. The
+program was built from a clean export of the release commit and differs from the walked build only in the four files
+that differ in every build. In it, a site audit and a firewall audit made by their own buttons read clean at desk and
+phone width, the firewall audit's result stayed on the screen, and all 45 pages and tabs were crawled with no script
+error.</p>
+<p>The lesson is narrower than v9.0.1's. A test that holds a rule is only as wide as the pattern it looks for: mine
+looked for one cell, and the defect sat inside a sentence. Measuring every client's rendered copy found in an hour
+what a passing test had hidden for three releases.</p>
 <hr />
 <h2 id="15-how-it-was-built"><span class="n">15</span>How it was built</h2>
 <p>I built NinjaToolKit with Claude as an engineering partner, and the way that partnership is run is as much a part of
@@ -2661,7 +2722,7 @@ cannot be reversed: a merge, a tag, a release, a change to a prompt, a paid call
 <li><strong>A plan before building.</strong> Every phase starts as a written plan that I approve, with the effects an engineer will
   see named in advance. Work outside an approved plan does not happen.</li>
 <li><strong>A durable project record.</strong> The position, my standing rulings and the design law live in the repository, not in a
-  conversation, so decisions survive context limits and model changes. 111 numbered decisions; 38 research files.</li>
+  conversation, so decisions survive context limits and model changes. 112 numbered decisions; 38 research files.</li>
 <li><strong>Every outside fact is fetched again before it enters code.</strong> A version, an API's shape, a limit or a price is
   read from its source on the day it is used, pinned, and the read is named in the commit.</li>
 <li><strong>Ledgers move in the same commit as the code.</strong> A finding is marked fixed in the commit that fixes it. There is

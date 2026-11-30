@@ -10,7 +10,7 @@
 
 NinjaToolKit is an audit and remediation platform for managed Windows Server estates and WatchGuard firewalls. It ships
 as one self-contained Windows program that runs on a server for a whole engineering team, with its own agents on the
-servers it looks after. I designed it, built it and released it. The current release is **v9.0.2, 20 November 2026**.
+servers it looks after. I designed it, built it and released it. The current release is **v9.0.3, 30 November 2026**.
 
 It is private company software, so this repository describes its architecture, method and measured behavior without
 its source. It contains no client names, machine names, addresses or client data: every example and every frame of the
@@ -77,15 +77,15 @@ and the watch, the harness, the deliverables, operations), is laid out in the st
 
 ## Code structure
 
-139,481 lines of Python in **eleven layers whose imports go one way**, held by a test that reads the import graph on
+140,405 lines of Python in **eleven layers whose imports go one way**, held by a test that reads the import graph on
 every run: web, operate, audits, ai, remediate, judge, ingest, domain, store, core and the agent's own build. Structure is
 held by ratchets, not intention: database connections, model SDK imports, threads and environment reads outside their
 one home, files over 1,000 lines and functions over 150 are counted on every run, and each count may only fall. Beside
-it, 32,354 lines of JavaScript and a 4,165-line PowerShell collector. [4.1](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#41-eleven-layers-imports-one-way)
+it, 32,542 lines of JavaScript and a 4,165-line PowerShell collector. [4.1](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#41-eleven-layers-imports-one-way)
 
 ## How it was proved
 
-- **6,145 tests passing** in 670 files, **17 standing verification harnesses**, a **five-part release gate**.
+- **6,215 tests passing** in 678 files, **17 standing verification harnesses**, a **five-part release gate**.
 - A soak of **80,161 requests** through two hours forty minutes with no error; **fifty agents** reporting for an hour,
   650 batches in and 650 kept; the process **killed mid-ingest and mid-model-call**, recovered both times.
 - The evening v9.0.0 shipped it was run end to end with the real model on the invented estate. That run, and filming
@@ -93,6 +93,8 @@ it, 32,354 lines of JavaScript and a 4,165-line PowerShell collector. [4.1](http
   shipped the next morning. [14](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#14-how-it-was-proved)
 - Filming v9.0.1 found one more defect and checking its documents two more; all three were fixed in **v9.0.2** the day
   after, with the firewall pillar completed. [14.6](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#146-v902-the-firewall-completed-and-three-more-defects-closed)
+- Ten days later the shipped v9.0.2 was reviewed end to end, read-only, and the candidate again before it shipped;
+  **v9.0.3** carries what both found, some of it in every release since v9.0.0. [14.7](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#147-v903-two-reviews-of-the-shipped-program)
 - What is built and not yet proved in production is listed in [section 16](https://ryanh-sudo.github.io/ninjatoolkit-case-study/case-study/#16-what-is-not-proved-yet).
 
 ## What is here
@@ -107,18 +109,18 @@ it, 32,354 lines of JavaScript and a 4,165-line PowerShell collector. [4.1](http
 
 | | |
 |---|---|
-| Code | 139,481 lines of Python in eleven layers whose imports go one way; 32,354 lines of JavaScript; a 4,165-line PowerShell collector |
-| Tests | 6,145 passing in 670 files, 17 standing verification harnesses, a five-part release gate |
+| Code | 140,405 lines of Python in eleven layers whose imports go one way; 32,542 lines of JavaScript; a 4,165-line PowerShell collector |
+| Tests | 6,215 passing in 678 files, 17 standing verification harnesses, a five-part release gate |
 | Deterministic checks | 179: 117 for servers in 18 families, 52 in the firewall engine, 10 on a Firebox's own settings, certificates and reach; mapped to the 287 controls of NIST SP 800-53 Rev 5 Moderate and to CSF 2.0 |
 | Models | Claude Opus 5.5, with Opus 5 as fallback; GLiNER 2.5 running locally; a hosted calibrated decision model |
 | Operations | 80,161 requests through a 2 hour 40 minute soak with no error; fifty agents for an hour with no batch lost; killed mid-write twice and recovered both times |
 | AI output held to facts | 318 of 318 audit fields kept by code's check of what the model wrote; a Job's documents held to its facts the same way |
 | Firewall coverage | 1,923 value-carrying element paths in 54 exports, every one accounted for: 1,531 read, 23 secrets never shown, 369 out of scope with reasons |
-| History | 6,546 commits since March 2026; 63 version tags; 111 numbered design decisions |
+| History | 6,585 commits since March 2026; 64 version tags; 112 numbered design decisions |
 
 ## How the figures are labelled
 
-Every figure is measured: the output of a command or a run, taken at the v9.0.2 tag unless the sentence says
+Every figure is measured: the output of a command or a run, taken at the v9.0.3 tag unless the sentence says
 otherwise. Where a figure comes from the real estate the product was built against, it is a count only.
 
 ## Contact

@@ -2,7 +2,7 @@
 
 **A model reads the whole server. Code holds it to the evidence. An engineer decides every change.**
 
-A technical case study of NinjaToolKit v9.0.2, released 20 November 2026.
+A technical case study of NinjaToolKit v9.0.3, released 30 November 2026.
 
 **Author:** Ryan Haig, Forward Deployed Engineer. I designed the platform, built it and
 released it.
@@ -16,7 +16,7 @@ small on purpose, so every step can be followed. Those sizes are the demonstrati
 against, and measured on, a real estate of 189 servers captured in one 34 MB file and 54 exports of 37 firewalls; a drop
 takes files of up to 200 MB each, as many as there are; and it was load-tested with fifty agents and fifty engineers at once.
 
-**How to read the figures.** Every figure is **measured**: the output of a command or a run, taken at the v9.0.2 tag
+**How to read the figures.** Every figure is **measured**: the output of a command or a run, taken at the v9.0.3 tag
 unless the sentence says otherwise. Where a figure comes from the estate the product was built against, it is a count
 only. Where something is built and not yet proved in production, section 16 says so.
 
@@ -34,7 +34,7 @@ and one paste at a time, and the judgment lives in their heads.
 
 **What I built.** NinjaToolKit v9, which I designed, built and shipped, working with Claude as an engineering partner
 since March 2026: an audit and remediation platform that puts a frontier model on production infrastructure without
-trusting a word it says. v9.0.2 is the current release.
+trusting a word it says. v9.0.3 is the current release.
 
 **What it does.** It reads a PowerShell collector's capture of every server, every firewall's configuration export and
 live telemetry from its own agents into one record, and 179 deterministic checks judge all of it at no cost. Claude
@@ -50,10 +50,11 @@ system around that result.
 **The safety model.** A model's words are testimony, not instructions. Code checks every quote against the evidence
 and proves every script read-only, and every change waits for a named engineer.
 
-**The proof.** 6,145 tests passing at v9.0.2, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
+**The proof.** 6,215 tests passing at v9.0.3, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
 soak with 80,161 requests and no error. 318 of 318 audit fields held to the facts on the real model. Every element path
-that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Three releases in
-three days: every defect my own runs of the shipped build turned up was fixed with a test that fails without the fix.
+that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Four releases in
+twelve days: every defect my own runs and reviews of the shipped build turned up was fixed with a test that fails
+without the fix.
 
 **The cost.** A whole read of a large server costs $2.03, or $0.97 by batch. Every deterministic step costs nothing.
 
@@ -89,9 +90,9 @@ three days: every defect my own runs of the shipped build turned up was fixed wi
 |---|---|
 | **What it is** | An audit and remediation platform for managed Windows Server estates and WatchGuard firewalls, used by a managed service provider's engineers. One self-contained Windows program on a server, used by the whole office, with its own agents on the servers it looks after. |
 | **What it does** | Takes in a PowerShell collector's capture, firewall configuration exports and live telemetry. Judges all of it with deterministic checks. Lets a frontier model read each server whole, then holds everything the model said to the evidence in code. Carries each problem through read-only checks to a fix that waits at an engineer's gate and proves itself afterwards. Renders two client audits from the same record. |
-| **Release** | v9.0.2, 20 November 2026, on v9.0.1 and v9.0.0 of the two days before. v9 is a rebuild: nothing of the v8 code is left in the tree. |
-| **Size** | 139,481 lines of Python in 609 files across eleven layers; 32,354 lines of JavaScript and 10,251 of CSS as files; a 4,165-line PowerShell collector. |
-| **Tests** | 6,145 passing, 39 skipped, none failed, in 670 files (118,265 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product. |
+| **Release** | v9.0.3, 30 November 2026, on v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree. |
+| **Size** | 140,405 lines of Python in 610 files across eleven layers; 32,542 lines of JavaScript and 10,282 of CSS as files; a 4,165-line PowerShell collector. |
+| **Tests** | 6,215 passing, 39 skipped, none failed, in 678 files (120,410 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product. |
 | **Deterministic checks** | 179: 117 for servers in 18 families, 52 in the firewall engine in 14 families, 10 more on a Firebox's own settings, certificates and reach. Mapped to the 287 controls of NIST SP 800-53 Rev 5's Moderate baseline and, through NIST's own references, to the 106 subcategories of CSF 2.0. |
 | **Models** | Claude Opus 5.5 for reasoning, with Opus 5 as the fallback when a request is declined. Claude Sonnet 5.5 only to describe, never to diagnose. GLiNER 2.5, a small local model, to read names out of free text on the server's own processor. A hosted calibrated decision model (TypeSafe's Jev) for typed questions with probabilities. |
 | **Data** | One SQLite schema at version 80: 101 tables and 131 indexes in a built database. |
@@ -99,7 +100,7 @@ three days: every defect my own runs of the shipped build turned up was fixed wi
 | **AI proof** | On the release candidate, with the real model: a firewall audit and a 23-server site audit written whole, 318 of 318 fields kept by code's check of the model's words against the facts. Three numbers the model wrote that were not in the facts were refused by code and rewritten on a second asking. |
 | **Firewall coverage** | Every element path in the 54 exports that carries a value, 1,923 in all, traced through the program's own code: 1,531 read and stated in the audit and on the firewall's page, 23 secrets said as set or not set and never shown, 369 outside an audit, each with its reason. |
 | **Abilities** | 140 on a ledger a test holds: every capability of the v8 line and every layer of the harness study, each with its home in v9 and its proof. 81 running, 45 partial, 14 idle, unverified, deferred or not yet built. |
-| **History** | 6,546 commits since 6 March 2026; 63 version tags; 111 numbered design decisions; 38 research files. |
+| **History** | 6,585 commits since 6 March 2026; 64 version tags; 112 numbered design decisions; 38 research files. |
 | **Built against** | A real estate of 234 rostered servers under 48 client organizations, 189 of them captured, and 54 configuration exports from 37 firewalls. Counts only appear here. |
 
 ### 1.1 The capability map
@@ -244,7 +245,9 @@ screen widths; and the evening v9.0.0 was released I ran it end to end with the 
 That run, and the filming that followed it, found four defects no test had caught. They were fixed, each with a test
 that fails on v9.0.0, and shipped as v9.0.1 the next morning. Filming v9.0.1 found one more, and checking the Job's
 documents two more; all three were fixed in v9.0.2 the day after, with the firewall pillar completed and 6,145 tests
-green. A release process that finds its own defects within hours is the point of having one.
+green. Ten days later I had the shipped v9.0.2 reviewed end to end, read-only, and the candidate reviewed again
+before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). A release
+process that finds its own defects is the point of having one.
 
 ---
 
@@ -371,7 +374,7 @@ the program installed on a client's server shares nothing with the office applic
 Structure is held by ratchets, not by intention. A test counts database connections opened outside the store, model
 SDK imports outside the one client, threads started outside the scheduler, environment reads outside configuration,
 script blobs inside Python strings, files over 1,000 lines and functions over 150. Each count may fall and may never
-rise. At v9.0.2 the largest module is 999 lines.
+rise. At v9.0.3 the largest module is 998 lines.
 
 ### 4.2 The runtime
 
@@ -1798,8 +1801,9 @@ of it. The log, the screen trail and the model calls carry the same action ID, s
 | Nineteen pages at phone, tablet, laptop and desktop widths | No sideways scroll |
 | First run from an empty folder | Answers two seconds after start; a first site audit open seven actions later |
 
-These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, and v9.0.2 the page stamp, the Job
-documents and the firewall's page, each walked in its own build.
+These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, v9.0.2 the page stamp, the Job
+documents and the firewall's page, and v9.0.3 how the pages say what waits and how both audits word a value, each
+walked in its own build.
 
 ---
 
@@ -1807,15 +1811,15 @@ documents and the firewall's page, each walked in its own build.
 
 ### 14.1 Five kinds of evidence
 
-| Evidence | What it is | At v9.0.2 |
+| Evidence | What it is | At v9.0.3 |
 |---|---|---|
-| **The suite** | Tests by behavior, run in batches | 6,145 passed, 39 skipped, 0 failed, in 670 files |
+| **The suite** | Tests by behavior, run in batches | 6,215 passed, 39 skipped, 0 failed, in 678 files |
 | **Standing harnesses** | Scripts that prove specific past defects stay closed and that rendered output matches its evidence | 17 of 17 |
 | **The release gate** | Five sub-gates that must all pass before a release may be cut | 5 of 5 |
 | **Rendered invariants** | Properties of the built product's actual output | 16 of 16 |
-| **The walk** | The built program, from an empty folder, with real mouse input, pictured and read | Every release, from an empty folder; v9.0.2's with no restart anywhere |
+| **The walk** | The built program, from an empty folder, with real mouse input, pictured and read | Every release, from an empty folder; v9.0.3's with the AI off and on, at desk and phone widths |
 
-**Why fewer tests than v8.** The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,145
+**Why fewer tests than v8.** The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,215
 because it is a different build: one schema, eleven layers with imports one way, and one reader per source, so each
 test exercises a real path through more of the system. Tests that only read source text were retired by the ratchet in
 section 14.2. The proof that the rebuild lost nothing is the 140-ability ledger, not the test count: every v8 capability
@@ -1906,6 +1910,39 @@ removed route; a Job's three documents on a copy of a real record, against the s
 tests had not: a writer that wrote its own findings part anyway still had it printed. The report's page now never
 prints one, and the fix went into the release commit.
 
+### 14.7 v9.0.3: two reviews of the shipped program
+
+v9.0.3 was released on 30 November. It adds no feature. Ten days after v9.0.2 I had the shipped program reviewed end
+to end and read-only, used the way a junior technician would use it: every page and tab at four widths, the main
+buttons with the AI off, both audits as a client reads them, on a phone. Its findings were fixed as one plan, each
+with a test that fails on v9.0.2. Then the candidate was reviewed again before it shipped, by walking one path whole
+in the built program on a server no agent reports from, which is how most offices start. The defects that matter most
+were in releases already shipped:
+
+| Defect | In | Cause | Fix |
+|---|---|---|---|
+| Today stopped loading once one fix was approved while another still waited, on a server with no agent | v9.0.2 | The list of what waits was sorted by a key that held a number for one kind of card and a word for the other, and the two do not compare | One key of one shape, and a test that puts both cards on the page |
+| One client's question about an account was merged into another client's waiting question about an account of the same name | v9.0.2 | A question already waiting was matched by its subject alone | A question belongs to its client and is matched within it |
+| A site audit's drawer of failed logons said "None failed logons" for every account | v9.0.0 on | The audit read the count under a name the parser never writes. The test for "no None in a client's copy" looked only for a table cell that said None and nothing else | The count the capture holds. The test now reads every client's copy for any value printed as a program spells it |
+| A firewall audit's result and its three buttons vanished two seconds after the audit finished | v9.0.2 | A page is drawn again when its record moves, and the audit's own run moves it; the panel that held the result was inside what is drawn again | An open panel is put back as it stood, tested by running the page's own script |
+
+The third row was found after the release commit had been built. The routine crawl of that build showed one line in
+an audit kept days earlier, and the release stopped there. Instead of fixing the line, both audits were measured
+across every client of two captures and all 54 firewall exports for any value printed as a program spells it. That
+measure found more of the same kind on the same root: a switch printed as True or False, a record printed with its
+field names, a list printed with its brackets, a code where a word belonged. Walking the fix in the built program
+found the fourth row. Each was fixed at its source and measured again until none was left.
+
+The suite (6,215 passed, 39 skipped, none failed, in 678 files), the harnesses and the gate ran on the final code. The
+program was built from a clean export of the release commit and differs from the walked build only in the four files
+that differ in every build. In it, a site audit and a firewall audit made by their own buttons read clean at desk and
+phone width, the firewall audit's result stayed on the screen, and all 45 pages and tabs were crawled with no script
+error.
+
+The lesson is narrower than v9.0.1's. A test that holds a rule is only as wide as the pattern it looks for: mine
+looked for one cell, and the defect sat inside a sentence. Measuring every client's rendered copy found in an hour
+what a passing test had hidden for three releases.
+
 ---
 
 ## 15. How it was built
@@ -1923,7 +1960,7 @@ cannot be reversed: a merge, a tag, a release, a change to a prompt, a paid call
 - **A plan before building.** Every phase starts as a written plan that I approve, with the effects an engineer will
   see named in advance. Work outside an approved plan does not happen.
 - **A durable project record.** The position, my standing rulings and the design law live in the repository, not in a
-  conversation, so decisions survive context limits and model changes. 111 numbered decisions; 38 research files.
+  conversation, so decisions survive context limits and model changes. 112 numbered decisions; 38 research files.
 - **Every outside fact is fetched again before it enters code.** A version, an API's shape, a limit or a price is
   read from its source on the day it is used, pinned, and the read is named in the commit.
 - **Ledgers move in the same commit as the code.** A finding is marked fixed in the commit that fixes it. There is
