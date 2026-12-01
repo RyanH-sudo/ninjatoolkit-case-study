@@ -4,8 +4,8 @@
 
 A technical case study of NinjaToolKit v9.0.3, released 30 November 2026.
 
-**Author:** Ryan Haig, Forward Deployed Engineer. I designed the platform, built it and
-released it.
+**Author:** Ryan Haig, AI Solutions Architect and Forward Deployed Engineer. I designed the platform, built it
+and released it.
 
 **What this document is.** NinjaToolKit is private company software, so its source is not public. This case study
 describes its architecture, its method and its measured behavior without reproducing source, and it contains no client

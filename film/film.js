@@ -9,7 +9,7 @@ var stage = $('stage'), v = $('v'), dc = $('dc'), cap = $('cap'), rail = $('rail
 var loom = Loom($('loomc'), {density: 130, from: 0.615, to: 0.955, calm: true});
 var SRC = {rec: 'Recorded as it happened', replay: 'Replayed from the run’s own record', drawn: 'Drawn for this film from measured figures',
            real: 'Recorded as it happened, the real model working'};
-var BY = ['Designed and built by eMazzanti Technologies', 'Ryan Haig, Forward Deployed Engineer'];
+var BY = ['Designed and built by eMazzanti Technologies', 'Ryan Haig, AI Solutions Architect and Forward Deployed Engineer'];
 
 function typed(el, text, t, from, per) { var n = Math.max(0, Math.floor((t - from) / (per || 26))); el.textContent = t < from ? '' : text.slice(0, n); }
 function card(o) { return function (t) {
