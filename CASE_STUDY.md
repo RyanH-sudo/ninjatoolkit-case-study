@@ -2,7 +2,7 @@
 
 **A model reads the whole server. Code holds it to the evidence. An engineer decides every change.**
 
-A technical case study of NinjaToolKit v9.0.3, released 30 November 2026.
+A technical case study of NinjaToolKit v9.0.4, released 9 December 2026.
 
 **Author:** Ryan Haig, AI Solutions Architect and Forward Deployed Engineer. I designed the platform, built it
 and released it.
@@ -16,7 +16,7 @@ small on purpose, so every step can be followed. Those sizes are the demonstrati
 against, and measured on, a real estate of 189 servers captured in one 34 MB file and 54 exports of 37 firewalls; a drop
 takes files of up to 200 MB each, as many as there are; and it was load-tested with fifty agents and fifty engineers at once.
 
-**How to read the figures.** Every figure is **measured**: the output of a command or a run, taken at the v9.0.3 tag
+**How to read the figures.** Every figure is **measured**: the output of a command or a run, taken at the v9.0.4 tag
 unless the sentence says otherwise. Where a figure comes from the estate the product was built against, it is a count
 only. Where something is built and not yet proved in production, section 16 says so.
 
@@ -34,10 +34,10 @@ and one paste at a time, and the judgment lives in their heads.
 
 **What I built.** NinjaToolKit v9, which I designed, built and shipped, working with Claude as an engineering partner
 since March 2026: an audit and remediation platform that puts a frontier model on production infrastructure without
-trusting a word it says. v9.0.3 is the current release.
+trusting a word it says. v9.0.4 is the current release.
 
 **What it does.** It reads a PowerShell collector's capture of every server, every firewall's configuration export and
-live telemetry from its own agents into one record, and 179 deterministic checks judge all of it at no cost. Claude
+live telemetry from its own agents into one record, and 197 deterministic checks judge all of it at no cost. Claude
 Opus then reads each server's entire output in one call. A second pass files that prose into typed items, and code
 verifies every quote against the capture and proves every script read-only before it reaches a server. Causes are
 weighed with Bayes' rule in code, the fixes are put in the order an engineer would work them, and each fix is written
@@ -50,11 +50,11 @@ system around that result.
 **The safety model.** A model's words are testimony, not instructions. Code checks every quote against the evidence
 and proves every script read-only, and every change waits for a named engineer.
 
-**The proof.** 6,215 tests passing at v9.0.3, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
+**The proof.** 6,434 tests passing at v9.0.4, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
 soak with 80,161 requests and no error. 318 of 318 audit fields held to the facts on the real model. Every element path
-that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Four releases in
-twelve days: every defect my own runs and reviews of the shipped build turned up was fixed with a test that fails
-without the fix.
+that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Five releases in
+three weeks: every defect my own runs and two reviews turned up was fixed with a test that fails without the fix,
+and so were eight of the twelve points a client engineer raised on a delivered audit.
 
 **The cost.** A whole read of a large server costs $2.03, or $0.97 by batch. Every deterministic step costs nothing.
 
@@ -90,17 +90,17 @@ without the fix.
 |---|---|
 | **What it is** | An audit and remediation platform for managed Windows Server estates and WatchGuard firewalls, used by a managed service provider's engineers. One self-contained Windows program on a server, used by the whole office, with its own agents on the servers it looks after. |
 | **What it does** | Takes in a PowerShell collector's capture, firewall configuration exports and live telemetry. Judges all of it with deterministic checks. Lets a frontier model read each server whole, then holds everything the model said to the evidence in code. Carries each problem through read-only checks to a fix that waits at an engineer's gate and proves itself afterwards. Renders two client audits from the same record. |
-| **Release** | v9.0.3, 30 November 2026, on v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree. |
-| **Size** | 140,405 lines of Python in 610 files across eleven layers; 32,542 lines of JavaScript and 10,282 of CSS as files; a 4,165-line PowerShell collector. |
-| **Tests** | 6,215 passing, 39 skipped, none failed, in 678 files (120,410 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product. |
-| **Deterministic checks** | 179: 117 for servers in 18 families, 52 in the firewall engine in 14 families, 10 more on a Firebox's own settings, certificates and reach. Mapped to the 287 controls of NIST SP 800-53 Rev 5's Moderate baseline and, through NIST's own references, to the 106 subcategories of CSF 2.0. |
+| **Release** | v9.0.4, 9 December 2026, on v9.0.3 of 30 November and v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree. |
+| **Size** | 144,248 lines of Python in 616 files across eleven layers; 32,651 lines of JavaScript and 10,284 of CSS as files; a 4,165-line PowerShell collector. |
+| **Tests** | 6,434 passing, 39 skipped, none failed, in 689 files (123,732 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product. |
+| **Deterministic checks** | 197: 135 for servers in 20 families, 52 in the firewall engine in 14 families, 10 more on a Firebox's own settings, certificates and reach. Mapped to the 287 controls of NIST SP 800-53 Rev 5's Moderate baseline and, through NIST's own references, to the 106 subcategories of CSF 2.0. |
 | **Models** | Claude Opus 5.5 for reasoning, with Opus 5 as the fallback when a request is declined. Claude Sonnet 5.5 only to describe, never to diagnose. GLiNER 2.5, a small local model, to read names out of free text on the server's own processor. A hosted calibrated decision model (TypeSafe's Jev) for typed questions with probabilities. |
 | **Data** | One SQLite schema at version 80: 101 tables and 131 indexes in a built database. |
 | **Operations proof** | Two hours forty minutes of load on one process: 80,161 requests, no error, 193 ms at the 95th percentile, memory flat. Fifty agents reporting for an hour: 650 batches in, 650 kept. The process killed in the middle of an ingest and of a model call: the record's own integrity check passed both times. |
 | **AI proof** | On the release candidate, with the real model: a firewall audit and a 23-server site audit written whole, 318 of 318 fields kept by code's check of the model's words against the facts. Three numbers the model wrote that were not in the facts were refused by code and rewritten on a second asking. |
 | **Firewall coverage** | Every element path in the 54 exports that carries a value, 1,923 in all, traced through the program's own code: 1,531 read and stated in the audit and on the firewall's page, 23 secrets said as set or not set and never shown, 369 outside an audit, each with its reason. |
 | **Abilities** | 140 on a ledger a test holds: every capability of the v8 line and every layer of the harness study, each with its home in v9 and its proof. 81 running, 45 partial, 14 idle, unverified, deferred or not yet built. |
-| **History** | 6,585 commits since 6 March 2026; 64 version tags; 112 numbered design decisions; 38 research files. |
+| **History** | 6,718 commits since 6 March 2026; 65 version tags; 115 numbered design decisions; 39 research files. |
 | **Built against** | A real estate of 234 rostered servers under 48 client organizations, 189 of them captured, and 54 configuration exports from 37 firewalls. Counts only appear here. |
 
 ### 1.1 The capability map
@@ -128,7 +128,7 @@ so, and section 16 lists everything else that is not yet proved.
 
 | Capability | What it does | Section |
 |---|---|---|
-| 179 checks, one contract | 117 server checks in 18 families and 62 firewall checks. Four outcomes (a fault, healthy, cannot be determined, not applicable); the conditions that would make a fault acceptable, phrased as questions for the client; labelled examples and a contract proof for every check | 6 |
+| 197 checks, one contract | 135 server checks in 20 families and 62 firewall checks. Four outcomes (a fault, healthy, cannot be determined, not applicable); the conditions that would make a fault acceptable, phrased as questions for the client; labelled examples and a contract proof for every check | 6 |
 | Instrument honesty | Every count from an event log says how much of its window the log held. An event a server does not audit is said so, never counted as zero | 6.3 |
 | Patterns | One client's servers carrying one finding that one change closes, diagnosed once and confirmed server by server | 6.4 |
 | Compliance | NIST SP 800-53 Rev 5 Moderate, 287 controls in four states; CSF 2.0's 106 subcategories through NIST's own references; MITRE ATT&CK on every firewall finding | 6.5, 7.3 |
@@ -246,8 +246,9 @@ That run, and the filming that followed it, found four defects no test had caugh
 that fails on v9.0.0, and shipped as v9.0.1 the next morning. Filming v9.0.1 found one more, and checking the Job's
 documents two more; all three were fixed in v9.0.2 the day after, with the firewall pillar completed and 6,145 tests
 green. Ten days later I had the shipped v9.0.2 reviewed end to end, read-only, and the candidate reviewed again
-before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). A release
-process that finds its own defects is the point of having one.
+before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). Then an
+engineer at a client read a delivered audit and sent twelve points of feedback. All twelve held, and v9.0.4 fixes
+eight of them at the source (section 14.8). A release process that finds its own defects, and takes a reader's, is the point of having one.
 
 ---
 
@@ -285,7 +286,7 @@ Each of these came from the people who would use it, and each one removed easy o
 | **No change to a client's server without a named engineer's approval.** | Every fix waits at a gate. The gate is a table in code, never a question put to a model. An office can require two engineers. Changes through agents are off until the office turns them on. |
 | **Nothing may listen on a client's network.** | The agent only calls out. Work for it rides back on the answer to its own report. |
 | **The engineer is the customer.** They are busy, skeptical, and will stop using anything that wastes their time or lies to them once. | One act per screen. Every finding names its entity and the lines it rests on. "Cannot be determined" is a legal answer and is never drawn as a pass. Nothing explains the platform to the person using it. |
-| **Money is real.** | Every model call is priced before it is sent, held under a ceiling of $3.00 a question and $8.00 a run, and recorded. The AI is off in a new install. Background work spends nothing until a budget is set. |
+| **Money is real.** | Every model call is priced before it is sent, held under a ceiling of $3.00 a question and $8.00 a run ($0.25 a server for a client's audit of 33 servers or more), and recorded. The AI is off in a new install. Background work spends nothing until a budget is set. |
 | **The tool must be honest about its own instrument.** | Absence is never rendered as zero. A count read from an event log that only holds a few hours says so. A finding that disappears is never called fixed unless a remediation is recorded against it. |
 
 ### 3.3 Four invariants
@@ -313,7 +314,7 @@ flowchart LR
     subgraph REC["The record"]
         I["Ingest<br/>one reader per source"]
         DB[("One schema<br/>101 tables")]
-        J["179 deterministic checks"]
+        J["197 deterministic checks"]
         M["Dependency map<br/>and exposure paths"]
     end
     subgraph H["The harness"]
@@ -355,16 +356,16 @@ never go up, and never round in a cycle. A test reads the import graph on every 
 
 | Layer | Lines | What it owns |
 |---|---:|---|
-| web | 35,989 | The application server, the pages, the WebSocket hub, the agents' listener, sign-in |
-| operate | 11,085 | What drives the work: the loop, the watch, the gate inbox, the fix lists, backups, the support file |
-| audits | 7,472 | The record rendered as the site audit and the firewall audit |
-| ai | 14,669 | The one model client, the harness engine, the whole read, filing, the decision model, the reader of names |
+| web | 36,624 | The application server, the pages, the WebSocket hub, the agents' listener, sign-in |
+| operate | 11,452 | What drives the work: the loop, the watch, the gate inbox, the fix lists, backups, the support file |
+| audits | 8,282 | The record rendered as the site audit and the firewall audit |
+| ai | 14,812 | The one model client, the harness engine, the whole read, filing, the decision model, the reader of names |
 | remediate | 4,182 | Scripts and run tokens, the read-only proof, the gate hook, fixes and their way back |
-| judge | 29,911 | The check catalogue, the firewall engine, exposure paths, compliance, the watch's rules, the dependency map |
-| ingest | 17,653 | One reader per source: the roster, the capture, the firewall export, agent batches |
-| domain | 2,658 | The models: estate, observation, finding, Job, fix, audit. Pure data, no I/O |
-| store | 11,422 | The one connection factory, the writer, the schema, one repository per aggregate |
-| core | 1,968 | Configuration, paths, the clock, typed errors, logging, the scheduler, the certificate authority |
+| judge | 31,924 | The check catalogue, the firewall engine, exposure paths, compliance, the watch's rules, the dependency map |
+| ingest | 18,266 | One reader per source: the roster, the capture, the firewall export, agent batches |
+| domain | 2,668 | The models: estate, observation, finding, Job, fix, audit. Pure data, no I/O |
+| store | 11,474 | The one connection factory, the writer, the schema, one repository per aggregate |
+| core | 2,092 | Configuration, paths, the clock, typed errors, logging, the scheduler, the certificate authority |
 | agent | 2,440 | The agent's own build. It may import only core and domain |
 
 Two layers deserve a note. **`operate`** exists because the AI layer and the remediation layer may not import each other:
@@ -374,7 +375,7 @@ the program installed on a client's server shares nothing with the office applic
 Structure is held by ratchets, not by intention. A test counts database connections opened outside the store, model
 SDK imports outside the one client, threads started outside the scheduler, environment reads outside configuration,
 script blobs inside Python strings, files over 1,000 lines and functions over 150. Each count may fall and may never
-rise. At v9.0.3 the largest module is 998 lines.
+rise. At v9.0.4 the largest module is 998 lines.
 
 ### 4.2 The runtime
 
@@ -504,7 +505,7 @@ ago than its life fails the test suite and the build, so the source is fetched a
 
 ## 6. Deterministic first: the check catalogue
 
-A model should never be asked a question that code can answer exactly. Before any model call, 179 deterministic checks
+A model should never be asked a question that code can answer exactly. Before any model call, 197 deterministic checks
 judge every server and every firewall. They cost nothing, they run in under a second a server, and they are the floor
 the product stands on with the AI switched off.
 
@@ -529,27 +530,29 @@ Every check ships with labelled examples and must pass a proof of its own contra
 
 ### 6.2 The server checks
 
-117 checks in 18 families:
+135 checks in 20 families:
 
 | Family | Checks | Examples of what it decides |
 |---|---:|---|
-| Identity | 12 | Domain administrators past a sane count, kerberoastable service accounts, unconstrained delegation beyond the controllers, LDAP signing not required, replication failing from a partner |
-| Updates | 10 | A reboot flag that survived a restart, an operating system past extended support or inside an Extended Security Update year, patching stalled |
-| Hardening | 10 | WinRM accepting Basic authentication, a wildcard trusted-hosts list, legacy protocols and their cryptography |
-| Roles | 10 | Hyper-V replicas set to start with the host, checkpoints left behind, a DHCP scope nearly out of addresses, a failover relationship out of its normal state |
-| The fault library | 9 | Signatures generalized from real engagements: a clock with no reliable source, a domain controller on its hypervisor's time |
-| Directory | 8 | The Kerberos service account without modern keys, a controller's address outside every directory subnet |
+| Identity | 15 | Domain administrators past a sane count, kerberoastable service accounts, unconstrained delegation beyond the controllers, LDAP signing not required, replication failing from a partner |
+| Updates | 11 | A reboot flag that survived a restart, an operating system past extended support or inside an Extended Security Update year, patching stalled |
+| Hardening | 11 | WinRM accepting Basic authentication, a wildcard trusted-hosts list, legacy protocols and their cryptography |
+| Roles | 11 | Hyper-V replicas set to start with the host, checkpoints left behind, a DHCP scope nearly out of addresses, a failover relationship out of its normal state |
+| The fault library | 11 | Signatures generalized from real engagements: a clock with no reliable source, a domain controller on its hypervisor's time |
+| Directory | 10 | The Kerberos service account without modern keys, a controller's address outside every directory subnet |
 | Engagement checks | 8 | Scheduled tasks that restart a server outside the patch policy, the task that keeps an admin account locking out |
 | Proven misses | 8 | Facts the open read and the catalogue had both missed on two real sites: a policy object linked nowhere, a privileged account whose password never expires |
 | Network and Group Policy | 7 | A controller that lists only itself for DNS, default routes to two gateways |
 | Storage | 6 | A volume under 10% free, a role that should not share a volume with the operating system, backup absent |
-| Listeners | 6 | Remote Desktop with Network Level Authentication off, the host firewall off on the profile a domain server uses |
+| Listeners | 7 | Remote Desktop with Network Level Authentication off, the host firewall off on the profile a domain server uses |
 | Operations | 6 | One source flooding the system log, memory past 85%, a role installed and started for nothing |
-| Network | 5 | A domain machine asking a public resolver, an adapter on a link-local address |
+| Network | 6 | A domain machine asking a public resolver, an adapter on a link-local address |
 | Microsoft's baseline | 4 | The 361 baseline settings grouped the way the work is done: audit policy, user rights, security options, services |
-| Protection | 3 | Nothing providing real-time protection (Defender standing down for another product is not the finding) |
+| Protection | 4 | Nothing providing real-time protection (Defender standing down for another product is not the finding) |
+| Exchange | 3 | An unsupported Exchange server still in the organization, an expired certificate still bound to its services, Extended Protection off. |
 | Shares | 2 | Everyone or Authenticated Users with full control after both the share and the file-system layers |
 | Exposure | 2 | What the internet actually reaches on this server, from the one exposure path (section 7.4) |
+| Licensing | 2 | Windows not activated, updates newer than extended support with no Extended Security Update licence. |
 | Event logs | 1 | A log too small to hold the week the other checks read |
 
 Three of those families are worth a second look because of where they came from. The fault library, the engagement
@@ -678,9 +681,13 @@ notes in the engineer's copy and names the 270 passes under what is right.
 
 Every firewall check belongs to one of five domains: what answers the internet (Exposure), who gets in and how
 (Access), what the Firebox looks inside (Inspection), the tunnels (VPN), and keeping the box (Operations). A rule that
-fired costs its points in its domain. A domain scores 100 less its points. **The posture is the worst domain**, which
-tells the reader why in one word. Only faults count: an affirmed control, an undetermined answer and a not-applicable
-one cost nothing. Each finding also carries its MITRE ATT&CK technique and tactic, with revoked techniques mapped to
+fired costs its points in its domain. A domain starts at 100 and halves for every 60 points, so no domain falls to
+zero and a Firebox with many findings still shows which domain is worst. **The posture is the worst domain**, which
+tells the reader why in one word, **and an open Critical finding caps it at 24**, inside the Critical band. Only faults
+count: an affirmed control, an undetermined answer and a not-applicable one cost nothing. The site audit scores its
+areas the same way, and each audit prints how its number is counted. Until v9.0.4 a domain was 100 less its points.
+Measured over the 41 site audits the release was proved on, twelve of them then stood at zero, and a zero says
+nothing about which area is worst (section 14.8). Each finding also carries its MITRE ATT&CK technique and tactic, with revoked techniques mapped to
 the ones that replaced them.
 
 ### 7.4 Exposure is a path, not a port
@@ -1062,7 +1069,7 @@ waiting on a check's output simply goes on when the output is in. And no databas
 rung works. This is what made "kill the process in the middle of a model call" a test that passes.
 
 **Before any rung that spends,** the engine asks the AI switches (the office, the function, the client) and the
-ceilings: $3.00 a question, $8.00 a run. A rung that is refused is recorded as skipped, with the reason, and the
+ceilings: $3.00 a question, $8.00 a run, and $0.25 a server for a client's audit of 33 servers or more. A rung that is refused is recorded as skipped, with the reason, and the
 question climbs past it, ending with the engineer when nothing else may try.
 
 **One door for all of it.** Every piece of AI work waits at one scheduler with four lanes:
@@ -1486,13 +1493,13 @@ Measured on real runs, counts and money only:
 | One fix written whole | $0.04 to $0.12 |
 | The decision model, 974 typed gradings | $0.04 in all |
 | A full firewall audit's words and a 23-server site audit's words, together | $2.28 |
-| Ceilings enforced in code | $3.00 a question, $8.00 a run |
+| Ceilings enforced in code | $3.00 a question; $8.00 a run, or $0.25 a server for a client's audit of 33 servers or more |
 
 A watch round that nobody is waiting on is sent as one batch at half price and answered within hours. Its parts are
 recorded exactly as sent, so the answers are read against the lines that were asked and never against a later plan.
 
 Every AI path was first proved against a local stand-in that speaks the provider's protocol and costs nothing. Real
-spend came only after, in fifteen measured runs, each with its question and its scoring written down before it ran.
+spend came only after, in measured runs, fifteen of them before v9.0.0 shipped, each with its question and its scoring written down before it ran.
 A run with no question it could change the answer to is not a run worth paying for.
 
 ---
@@ -1520,7 +1527,7 @@ anything.
 
 ### Step 2. What code knows (clean run)
 
-The 117 server checks and the firewall engine have already judged everything. On BR-DC01, the branch domain controller,
+The server checks and the firewall engine have already judged everything. On BR-DC01, the branch domain controller,
 code raises seven findings: kerberoastable service accounts, LDAP signing not required, a DNS zone that accepts
 unauthenticated updates, stale computer accounts, LLMNR still answering, TLS 1.0 and 1.1 on by the operating system's
 default, and the operating system and directory sharing one volume. None of that is wrong. None of it explains why
@@ -1802,8 +1809,8 @@ of it. The log, the screen trail and the model calls carry the same action ID, s
 | First run from an empty folder | Answers two seconds after start; a first site audit open seven actions later |
 
 These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, v9.0.2 the page stamp, the Job
-documents and the firewall's page, and v9.0.3 how the pages say what waits and how both audits word a value, each
-walked in its own build.
+documents and the firewall's page, v9.0.3 how the pages say what waits and how both audits word a value, and v9.0.4
+what the audits read and how they score, each walked in its own build.
 
 ---
 
@@ -1811,15 +1818,15 @@ walked in its own build.
 
 ### 14.1 Five kinds of evidence
 
-| Evidence | What it is | At v9.0.3 |
+| Evidence | What it is | At v9.0.4 |
 |---|---|---|
-| **The suite** | Tests by behavior, run in batches | 6,215 passed, 39 skipped, 0 failed, in 678 files |
+| **The suite** | Tests by behavior, run in batches | 6,434 passed, 39 skipped, 0 failed, in 689 files |
 | **Standing harnesses** | Scripts that prove specific past defects stay closed and that rendered output matches its evidence | 17 of 17 |
 | **The release gate** | Five sub-gates that must all pass before a release may be cut | 5 of 5 |
 | **Rendered invariants** | Properties of the built product's actual output | 16 of 16 |
-| **The walk** | The built program, from an empty folder, with real mouse input, pictured and read | Every release, from an empty folder; v9.0.3's with the AI off and on, at desk and phone widths |
+| **The walk** | The built program, from an empty folder, with real mouse input, pictured and read | Every release, from an empty folder; v9.0.4's on a real fleet run of 215 machines, its audits read against the raw collection |
 
-**Why fewer tests than v8.** The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,215
+**Why fewer tests than v8.** The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,434
 because it is a different build: one schema, eleven layers with imports one way, and one reader per source, so each
 test exercises a real path through more of the system. Tests that only read source text were retired by the ratchet in
 section 14.2. The proof that the rebuild lost nothing is the 140-ability ledger, not the test count: every v8 capability
@@ -1834,7 +1841,7 @@ evidence. Both run; neither is trusted alone; and a person still looks at the sc
 Tests count things that should never grow: imports that go up the layers, database connections opened outside the
 store, model calls outside the one client, threads outside the scheduler, scripts inside Python strings, files past
 their ceiling, tests that read source text instead of exercising behavior. A count may fall. It may never rise. When
-one falls, its baseline is lowered in the same commit. This is how a 139,000-line code base written quickly stays one
+one falls, its baseline is lowered in the same commit. This is how a 144,000-line code base written quickly stays one
 that can be changed.
 
 A separate ledger lists 140 abilities, every capability of the previous major version and every layer of the harness
@@ -1943,6 +1950,53 @@ The lesson is narrower than v9.0.1's. A test that holds a rule is only as wide a
 looked for one cell, and the defect sat inside a sentence. Measuring every client's rendered copy found in an hour
 what a passing test had hidden for three releases.
 
+### 14.8 v9.0.4: a client engineer's twelve points
+
+v9.0.4 was released on 9 December. It is the first release driven by someone else's reading. An engineer at a client
+read a site audit made with v9.0.3 and sent twelve points of feedback. I traced each to the line of code that caused
+it, and all twelve held. Eight are fixed in this release; the other four are open and named in its
+notes. Some of what the eight were:
+
+| Defect | Cause | Fix |
+|---|---|---|
+| A server's patch date was its newest installed package of any kind | The reader took the newest package, and a tool's own package is not a patch | Unpatched and unsupported are judged on the newest update Windows marks as a security update, and the audit says which record the date came from |
+| A program's own share was counted as a data share | A share a role makes for itself was missing from the list of such shares | A share under a program's own folder is the program's; that corrects a protocol finding's severity, the server's profile and its move plan |
+| A server's local password policy was printed as if it were the domain's, with two of its values "not captured" | The reader kept four of the policy's keys, and the table never said whose policy it showed | The reader keeps them all, and every policy table says whose policy it is |
+| The domain's built-in Administrator was called a service account | It carries a service principal name, and the check knew an account only by that | The account is known by its identifier; a privileged account with a service principal name is Critical |
+| A sentence said a server answered the internet, with no evidence for it | A check's fixed text assumed it, and the model's words repeated it | No sentence makes the claim without a way in through a firewall, a public address or Windows' own connectivity; a sentence of the model's that makes it where the finding's reach is inside is dropped by code |
+| "1 servers", "1 points" | A noun's plural was typed into the template | One filter says a count in the count's own form; a test renders every document with counts of one |
+
+Fixing twelve lines would have left the same mistakes waiting in other checks. Each defect belonged to a class: a
+date taken from the wrong record, a role's own object judged as user data, a claim with no evidence, a local value
+labelled as the domain's, a vendor missing from a list, a fixed plural. So each class was swept across every check, on
+four real data sets. Before any code changed, every audit the program could make was frozen: two sets of site audits,
+two fleets held as answer keys and 37 Fireboxes. Each change wrote down which findings it expected to move. After it,
+the difference against the frozen audits had to match that prediction, and a line nobody had predicted stopped the
+work until it was explained.
+
+The score changed for the same reason (section 7.3). A domain that lost a point for a point reached zero on any estate
+with enough findings, and twelve of 41 site audits stood there. An area now halves for every 60 points, and an open
+Critical finding caps the posture at 24. No finding moved with the scale. The number did, so the notes say plainly
+that a posture printed by v9.0.3 is not comparable with one printed by v9.0.4.
+
+The release's own proof found four more defects, each fixed with a test: two counts of one that kept a plural, which only a real
+fleet's values showed; the firewall vendor's release list, which had aged past its date and lacked builds released the day before; and a
+site audit that never
+named the roster's servers it held no capture of, because the roster's read had failed quietly on every audit made
+by the program since v9.0.3's second revision. The last one was found by walking the built program on a real fleet's run and
+reading its log.
+
+The suite (6,434 passed, 39 skipped, none failed, in 689 files) and the standing harnesses ran on the final code. The
+built program was opened over v9.0.3's data, then run from an empty folder: a real roster and the fleet run dragged
+in, two site audits and a firewall audit made by its own buttons with the AI off and read against the raw
+collection. On the real model, code's check of what the model wrote kept 452 of 452 fields over three audits: a
+15-server fleet's, the one-server audit the feedback was about, and a firewall's. The release gate passed five of five before
+`main` moved.
+
+Two lessons. The unit to fix is the class, not the line: each of the twelve points was one line of an audit, and
+each was an instance of a mistake that lived in other checks. And a reader outside the build found in one audit what
+two reviews of mine had not, because that reader knew what the server was.
+
 ---
 
 ## 15. How it was built
@@ -1960,7 +2014,7 @@ cannot be reversed: a merge, a tag, a release, a change to a prompt, a paid call
 - **A plan before building.** Every phase starts as a written plan that I approve, with the effects an engineer will
   see named in advance. Work outside an approved plan does not happen.
 - **A durable project record.** The position, my standing rulings and the design law live in the repository, not in a
-  conversation, so decisions survive context limits and model changes. 112 numbered decisions; 38 research files.
+  conversation, so decisions survive context limits and model changes. 115 numbered decisions; 39 research files.
 - **Every outside fact is fetched again before it enters code.** A version, an API's shape, a limit or a price is
   read from its source on the day it is used, pinned, and the read is named in the commit.
 - **Ledgers move in the same commit as the code.** A finding is marked fixed in the commit that fixes it. There is
@@ -2015,7 +2069,7 @@ Stated here so nobody meets it as a surprise.
 | **Data analysis** | A measured funnel: which fields move by themselves, fitted from pairs of captures, not listed by hand. Forms counted across a fleet. Isotonic recalibration and exact binomial bounds for a small model's confidence. Precision, coverage and cost as three numbers with error bounds. Answer keys written first, scoring written before each run, and refuted ideas kept with their numbers. |
 | **Forward deployed engineering** | A frontier model placed in a production loop with a harness around it: one client, priced calls, ceilings, a ledger, refusal handling, a scheduler with lanes, prose filed into typed items, quotes pinned to evidence, scripts proved read-only, a gate that is code. Built by sitting with the work as it is actually done, and inverted when a measurement said the first design was wrong. |
 | **Network engineering** | A full firewall model from a configuration export. Exposure computed as a path from the internet through NAT and policy to a listening process, in six states. Zones judged from interfaces, never from names. Rule-base anomaly analysis on resolved address space, with zones read as the networks they hold, and a first-match simulator. Every element path that carries a value in 54 exports accounted for by a trace of the code. VPN cryptography graded. An agent protocol with a private certificate authority, mutual TLS 1.3, fingerprint pinning and outbound-only connections. |
-| **Systems administration** | 117 server checks drawn from real diagnostic work across Active Directory, DNS, DHCP, Hyper-V, file services, patching, hardening and backup. A 4,165-line PowerShell collector. An agent that runs as SYSTEM, reads through the Windows API and starts no process. An install script with a dry run, a locked-down data folder, a boot task and scoped firewall rules. Nightly verified backups, a support bundle, and soak, load and kill tests. |
+| **Systems administration** | 135 server checks drawn from real diagnostic work across Active Directory, DNS, DHCP, Hyper-V, file services, patching, hardening and backup. A 4,165-line PowerShell collector. An agent that runs as SYSTEM, reads through the Windows API and starts no process. An install script with a dry run, a locked-down data folder, a boot task and scoped firewall rules. Nightly verified backups, a support bundle, and soak, load and kill tests. |
 
 ---
 
@@ -2078,3 +2132,9 @@ Stated here so nobody meets it as a surprise.
 | **Path** | A route from the internet through NAT and a policy to a server and a listener |
 | **Global** | A problem with one origin across many clients, confirmed by an engineer |
 | **Stand-in** | A local service that speaks a model provider's protocol and costs nothing, used to prove AI paths |
+
+---
+
+**Contact.** Ryan Haig: [linkedin.com/in/rytuality](https://linkedin.com/in/rytuality) and [rytuality@gmail.com](mailto:rytuality@gmail.com). A live walkthrough is available on request.
+
+© 2026 Ryan Haig. All rights reserved. WatchGuard, Firebox and Fireware are trademarks of WatchGuard Technologies, Inc.; Windows Server is a trademark of Microsoft; Claude is a trademark of Anthropic. This work is independent and is not endorsed by any of them.

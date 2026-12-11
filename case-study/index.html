@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NinjaToolKit v9: the case study</title>
-<meta name="description" content="A technical case study of NinjaToolKit v9.0.3: an AI harness for managed Windows Server estates and WatchGuard firewalls that reads each server whole, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
+<meta name="description" content="A technical case study of NinjaToolKit v9.0.4: an AI harness for managed Windows Server estates and WatchGuard firewalls that reads each server whole, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
 <link rel="stylesheet" href="../assets/base.css">
 <style>
 .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 16px 40px;
@@ -76,11 +76,11 @@ footer { border-top: 1px solid var(--line); padding: 26px 40px 40px; color: var(
 <aside><div class="label">Contents</div><ol><li><a href="#1-at-a-glance">1. At a glance</a></li><li><a href="#2-summary">2. Summary</a></li><li><a href="#3-the-problem-and-the-constraints-that-shaped-the-design">3. The problem, and the constraints that shaped the design</a></li><li><a href="#4-the-system-in-one-picture">4. The system in one picture</a></li><li><a href="#5-data-engineering-an-estate-in-one-record">5. Data engineering: an estate in one record</a></li><li><a href="#6-deterministic-first-the-check-catalogue">6. Deterministic first: the check catalogue</a></li><li><a href="#7-the-firewall-pillar">7. The firewall pillar</a></li><li><a href="#8-agents-and-the-standing-watch">8. Agents and the standing watch</a></li><li><a href="#9-the-harness">9. The harness</a></li><li><a href="#10-one-loop-end-to-end-a-worked-run">10. One loop, end to end: a worked run</a></li><li><a href="#11-the-operators-surface">11. The operator&#x27;s surface</a></li><li><a href="#12-the-audits-client-deliverables-from-the-same-record">12. The audits: client deliverables from the same record</a></li><li><a href="#13-operating-it">13. Operating it</a></li><li><a href="#14-how-it-was-proved">14. How it was proved</a></li><li><a href="#15-how-it-was-built">15. How it was built</a></li><li><a href="#16-what-is-not-proved-yet">16. What is not proved yet</a></li><li><a href="#17-five-disciplines-one-system">17. Five disciplines, one system</a></li><li><a href="#18-lessons">18. Lessons</a></li><li><a href="#19-glossary">19. Glossary</a></li></ol></aside>
 <main>
 <header class="hero">
-  <div class="label">The case study, NinjaToolKit v9.0.3, November 2026</div>
+  <div class="label">The case study, NinjaToolKit v9.0.4, December 2026</div>
   <h1><span>A model reads the whole server.</span><span>Code holds it to the evidence.</span><span>An engineer decides every change.</span></h1>
   <p>NinjaToolKit is an audit and remediation platform for managed Windows Server estates and WatchGuard firewalls. I designed it, built it and released it. This is how it works, everything it does, and how each claim was measured.</p>
   <p>It is private company software, so this study describes its architecture and method without its source. Every example, and every screen in <a href="../film/index.html">the film</a>, runs on an estate that does not exist, kept small so every step can be followed; the product was built against a real estate of 189 captured servers and 54 firewall exports.</p>
-  <div class="meta"><span><b>Ryan Haig</b> AI Solutions Architect and Forward Deployed Engineer</span><span>About 26,000 words, 19 sections, 13 figures</span><span>Every figure measured at the v9.0.3 tag</span></div>
+  <div class="meta"><span><b>Ryan Haig</b> AI Solutions Architect and Forward Deployed Engineer</span><span>About 27,000 words, 19 sections, 13 figures</span><span>Every figure measured at the v9.0.4 tag</span></div>
 </header>
 <section class="minute" aria-label="In one minute">
 <div class="label">In one minute</div>
@@ -88,9 +88,9 @@ footer { border-top: 1px solid var(--line); padding: 26px 40px 40px; color: var(
 and one paste at a time, and the judgment lives in their heads.</p>
 <p><strong>What I built.</strong> NinjaToolKit v9, which I designed, built and shipped, working with Claude as an engineering partner
 since March 2026: an audit and remediation platform that puts a frontier model on production infrastructure without
-trusting a word it says. v9.0.3 is the current release.</p>
+trusting a word it says. v9.0.4 is the current release.</p>
 <p><strong>What it does.</strong> It reads a PowerShell collector's capture of every server, every firewall's configuration export and
-live telemetry from its own agents into one record, and 179 deterministic checks judge all of it at no cost. Claude
+live telemetry from its own agents into one record, and 197 deterministic checks judge all of it at no cost. Claude
 Opus then reads each server's entire output in one call. A second pass files that prose into typed items, and code
 verifies every quote against the capture and proves every script read-only before it reaches a server. Causes are
 weighed with Bayes' rule in code, the fixes are put in the order an engineer would work them, and each fix is written
@@ -100,11 +100,11 @@ part of it, in 24 of 50 cases; working the way I do at my desk, frontier model f
 system around that result.</p>
 <p><strong>The safety model.</strong> A model's words are testimony, not instructions. Code checks every quote against the evidence
 and proves every script read-only, and every change waits for a named engineer.</p>
-<p><strong>The proof.</strong> 6,215 tests passing at v9.0.3, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
+<p><strong>The proof.</strong> 6,434 tests passing at v9.0.4, 17 standing harnesses and a five-part release gate. A 2 hour 40 minute
 soak with 80,161 requests and no error. 318 of 318 audit fields held to the facts on the real model. Every element path
-that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Four releases in
-twelve days: every defect my own runs and reviews of the shipped build turned up was fixed with a test that fails
-without the fix.</p>
+that carries a value in 54 firewall exports, 1,923 of them, traced through the code and accounted for. Five releases in
+three weeks: every defect my own runs and two reviews turned up was fixed with a test that fails without the fix,
+and so were eight of the twelve points a client engineer raised on a delivered audit.</p>
 <p><strong>The cost.</strong> A whole read of a large server costs $2.03, or $0.97 by batch. Every deterministic step costs nothing.</p>
 </section>
 <h2 id="1-at-a-glance"><span class="n">1</span>At a glance</h2>
@@ -126,19 +126,19 @@ without the fix.</p>
 </tr>
 <tr>
 <td><strong>Release</strong></td>
-<td>v9.0.3, 30 November 2026, on v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree.</td>
+<td>v9.0.4, 9 December 2026, on v9.0.3 of 30 November and v9.0.2, v9.0.1 and v9.0.0 of 18 to 20 November. v9 is a rebuild: nothing of the v8 code is left in the tree.</td>
 </tr>
 <tr>
 <td><strong>Size</strong></td>
-<td>140,405 lines of Python in 610 files across eleven layers; 32,542 lines of JavaScript and 10,282 of CSS as files; a 4,165-line PowerShell collector.</td>
+<td>144,248 lines of Python in 616 files across eleven layers; 32,651 lines of JavaScript and 10,284 of CSS as files; a 4,165-line PowerShell collector.</td>
 </tr>
 <tr>
 <td><strong>Tests</strong></td>
-<td>6,215 passing, 39 skipped, none failed, in 678 files (120,410 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product.</td>
+<td>6,434 passing, 39 skipped, none failed, in 689 files (123,732 lines of tests); 17 standing verification harnesses, a five-part release gate, 16 invariants on the rendered product.</td>
 </tr>
 <tr>
 <td><strong>Deterministic checks</strong></td>
-<td>179: 117 for servers in 18 families, 52 in the firewall engine in 14 families, 10 more on a Firebox's own settings, certificates and reach. Mapped to the 287 controls of NIST SP 800-53 Rev 5's Moderate baseline and, through NIST's own references, to the 106 subcategories of CSF 2.0.</td>
+<td>197: 135 for servers in 20 families, 52 in the firewall engine in 14 families, 10 more on a Firebox's own settings, certificates and reach. Mapped to the 287 controls of NIST SP 800-53 Rev 5's Moderate baseline and, through NIST's own references, to the 106 subcategories of CSF 2.0.</td>
 </tr>
 <tr>
 <td><strong>Models</strong></td>
@@ -166,7 +166,7 @@ without the fix.</p>
 </tr>
 <tr>
 <td><strong>History</strong></td>
-<td>6,585 commits since 6 March 2026; 64 version tags; 112 numbered design decisions; 38 research files.</td>
+<td>6,718 commits since 6 March 2026; 65 version tags; 115 numbered design decisions; 39 research files.</td>
 </tr>
 <tr>
 <td><strong>Built against</strong></td>
@@ -251,8 +251,8 @@ so, and section 16 lists everything else that is not yet proved.</p>
 </thead>
 <tbody>
 <tr>
-<td>179 checks, one contract</td>
-<td>117 server checks in 18 families and 62 firewall checks. Four outcomes (a fault, healthy, cannot be determined, not applicable); the conditions that would make a fault acceptable, phrased as questions for the client; labelled examples and a contract proof for every check</td>
+<td>197 checks, one contract</td>
+<td>135 server checks in 20 families and 62 firewall checks. Four outcomes (a fault, healthy, cannot be determined, not applicable); the conditions that would make a fault acceptable, phrased as questions for the client; labelled examples and a contract proof for every check</td>
 <td>6</td>
 </tr>
 <tr>
@@ -584,8 +584,9 @@ That run, and the filming that followed it, found four defects no test had caugh
 that fails on v9.0.0, and shipped as v9.0.1 the next morning. Filming v9.0.1 found one more, and checking the Job's
 documents two more; all three were fixed in v9.0.2 the day after, with the firewall pillar completed and 6,145 tests
 green. Ten days later I had the shipped v9.0.2 reviewed end to end, read-only, and the candidate reviewed again
-before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). A release
-process that finds its own defects is the point of having one.</p>
+before it shipped; v9.0.3 carries what both found, some of it in every release since v9.0.0 (section 14.7). Then an
+engineer at a client read a delivered audit and sent twelve points of feedback. All twelve held, and v9.0.4 fixes
+eight of them at the source (section 14.8). A release process that finds its own defects, and takes a reader's, is the point of having one.</p>
 <hr />
 <h2 id="3-the-problem-and-the-constraints-that-shaped-the-design"><span class="n">3</span>The problem, and the constraints that shaped the design</h2>
 <h3 id="31-the-work-as-it-is-actually-done">3.1 The work as it is actually done</h3>
@@ -638,7 +639,7 @@ left nothing behind: no record, no audit trail, no second engineer able to pick 
 </tr>
 <tr>
 <td><strong>Money is real.</strong></td>
-<td>Every model call is priced before it is sent, held under a ceiling of $3.00 a question and $8.00 a run, and recorded. The AI is off in a new install. Background work spends nothing until a budget is set.</td>
+<td>Every model call is priced before it is sent, held under a ceiling of $3.00 a question and $8.00 a run ($0.25 a server for a client's audit of 33 servers or more), and recorded. The AI is off in a new install. Background work spends nothing until a budget is set.</td>
 </tr>
 <tr>
 <td><strong>The tool must be honest about its own instrument.</strong></td>
@@ -679,22 +680,22 @@ never go up, and never round in a cycle. A test reads the import graph on every 
 <tbody>
 <tr>
 <td>web</td>
-<td style="text-align: right;">35,989</td>
+<td style="text-align: right;">36,624</td>
 <td>The application server, the pages, the WebSocket hub, the agents' listener, sign-in</td>
 </tr>
 <tr>
 <td>operate</td>
-<td style="text-align: right;">11,085</td>
+<td style="text-align: right;">11,452</td>
 <td>What drives the work: the loop, the watch, the gate inbox, the fix lists, backups, the support file</td>
 </tr>
 <tr>
 <td>audits</td>
-<td style="text-align: right;">7,472</td>
+<td style="text-align: right;">8,282</td>
 <td>The record rendered as the site audit and the firewall audit</td>
 </tr>
 <tr>
 <td>ai</td>
-<td style="text-align: right;">14,669</td>
+<td style="text-align: right;">14,812</td>
 <td>The one model client, the harness engine, the whole read, filing, the decision model, the reader of names</td>
 </tr>
 <tr>
@@ -704,27 +705,27 @@ never go up, and never round in a cycle. A test reads the import graph on every 
 </tr>
 <tr>
 <td>judge</td>
-<td style="text-align: right;">29,911</td>
+<td style="text-align: right;">31,924</td>
 <td>The check catalogue, the firewall engine, exposure paths, compliance, the watch's rules, the dependency map</td>
 </tr>
 <tr>
 <td>ingest</td>
-<td style="text-align: right;">17,653</td>
+<td style="text-align: right;">18,266</td>
 <td>One reader per source: the roster, the capture, the firewall export, agent batches</td>
 </tr>
 <tr>
 <td>domain</td>
-<td style="text-align: right;">2,658</td>
+<td style="text-align: right;">2,668</td>
 <td>The models: estate, observation, finding, Job, fix, audit. Pure data, no I/O</td>
 </tr>
 <tr>
 <td>store</td>
-<td style="text-align: right;">11,422</td>
+<td style="text-align: right;">11,474</td>
 <td>The one connection factory, the writer, the schema, one repository per aggregate</td>
 </tr>
 <tr>
 <td>core</td>
-<td style="text-align: right;">1,968</td>
+<td style="text-align: right;">2,092</td>
 <td>Configuration, paths, the clock, typed errors, logging, the scheduler, the certificate authority</td>
 </tr>
 <tr>
@@ -740,7 +741,7 @@ the program installed on a client's server shares nothing with the office applic
 <p>Structure is held by ratchets, not by intention. A test counts database connections opened outside the store, model
 SDK imports outside the one client, threads started outside the scheduler, environment reads outside configuration,
 script blobs inside Python strings, files over 1,000 lines and functions over 150. Each count may fall and may never
-rise. At v9.0.3 the largest module is 998 lines.</p>
+rise. At v9.0.4 the largest module is 998 lines.</p>
 <figure class="fig" id="fig-layers"><div class="scroll"><svg viewBox="0 0 960 406" role="img" aria-label="The eleven layers and their sizes"><text x="24" y="34" class="fl" text-anchor="start">Eleven layers, lines of Python</text><text x="936" y="34" class="fl" text-anchor="end">imports go down, never up</text><text x="24" y="66" class="fn" text-anchor="start">web</text><rect x="150" y="57" width="470" height="9" style="fill:var(--ink3);opacity:0.85"/><text x="630" y="66" class="fn" text-anchor="start" style="fill:var(--ink2)">35,989</text><text x="690" y="66" class="fs" text-anchor="start">pages, the hub, the agents&#x27; listener</text><text x="24" y="96" class="fn" text-anchor="start">operate</text><rect x="150" y="87" width="144.765" height="9" style="fill:var(--ink3);opacity:0.50"/><text x="304.765" y="96" class="fn" text-anchor="start" style="fill:var(--ink2)">11,085</text><text x="690" y="96" class="fs" text-anchor="start">the loop, the watch, the gate inbox</text><text x="24" y="126" class="fn" text-anchor="start">audits</text><rect x="150" y="117" width="97.5809" height="9" style="fill:var(--ink3);opacity:0.45"/><text x="257.581" y="126" class="fn" text-anchor="start" style="fill:var(--ink2)">7,472</text><text x="690" y="126" class="fs" text-anchor="start">the record as two client audits</text><text x="24" y="156" class="fn" text-anchor="start">ai</text><rect x="150" y="147" width="191.57" height="9" style="fill:var(--ink3);opacity:0.55"/><text x="351.57" y="156" class="fn" text-anchor="start" style="fill:var(--ink2)">14,669</text><text x="690" y="156" class="fs" text-anchor="start">the one client, the engine, the read, filing</text><text x="24" y="186" class="fn" text-anchor="start">remediate</text><rect x="150" y="177" width="54.615" height="9" style="fill:var(--ink3);opacity:0.41"/><text x="214.615" y="186" class="fn" text-anchor="start" style="fill:var(--ink2)">4,182</text><text x="690" y="186" class="fs" text-anchor="start">scripts, the read-only proof, the gate hook</text><text x="24" y="216" class="fn" text-anchor="start">judge</text><rect x="150" y="207" width="390.624" height="9" style="fill:var(--ink3);opacity:0.77"/><text x="550.624" y="216" class="fn" text-anchor="start" style="fill:var(--ink2)">29,911</text><text x="690" y="216" class="fs" text-anchor="start">179 checks, exposure, compliance</text><text x="24" y="246" class="fn" text-anchor="start">ingest</text><rect x="150" y="237" width="230.54" height="9" style="fill:var(--ink3);opacity:0.60"/><text x="390.54" y="246" class="fn" text-anchor="start" style="fill:var(--ink2)">17,653</text><text x="690" y="246" class="fs" text-anchor="start">one reader per source</text><text x="24" y="276" class="fn" text-anchor="start">domain</text><rect x="150" y="267" width="34.7123" height="9" style="fill:var(--ink3);opacity:0.39"/><text x="194.712" y="276" class="fn" text-anchor="start" style="fill:var(--ink2)">2,658</text><text x="690" y="276" class="fs" text-anchor="start">the models, no I/O</text><text x="24" y="306" class="fn" text-anchor="start">store</text><rect x="150" y="297" width="149.166" height="9" style="fill:var(--ink3);opacity:0.51"/><text x="309.166" y="306" class="fn" text-anchor="start" style="fill:var(--ink2)">11,422</text><text x="690" y="306" class="fs" text-anchor="start">one schema, one writer</text><text x="24" y="336" class="fn" text-anchor="start">core</text><rect x="150" y="327" width="25.7012" height="9" style="fill:var(--ink3);opacity:0.38"/><text x="185.701" y="336" class="fn" text-anchor="start" style="fill:var(--ink2)">1,968</text><text x="690" y="336" class="fs" text-anchor="start">config, clock, scheduler, certificates</text><line x1="920" y1="54" x2="920" y2="338" class="hl" style="stroke:var(--ink3);"/><path d="M920 344 l-4 -7 h8 z" style="fill:var(--ink3)"/><line x1="24" y1="362" x2="936" y2="362" class="hl"/><text x="24" y="388" class="fn" text-anchor="start">agent</text><rect x="150" y="379" width="31.8653" height="9" style="fill:var(--tele);opacity:.7"/><text x="191.865" y="388" class="fn" text-anchor="start" style="fill:var(--ink2)">2,440</text><text x="690" y="388" class="fs" text-anchor="start">its own build: imports core and domain only</text></svg></div><figcaption>Measured at the v9.0.2 tag: 139,481 lines in 609 files. A test reads the import graph on every run and refuses an import that goes up the stack or round in a cycle. The agent shares nothing with the office application but the record contract.</figcaption></figure>
 
 <h3 id="42-the-runtime">4.2 The runtime</h3>
@@ -939,7 +940,7 @@ core. Each file carries where every fact was read, the date it was read, and a s
 ago than its life fails the test suite and the build, so the source is fetched again before the product can ship.</p>
 <hr />
 <h2 id="6-deterministic-first-the-check-catalogue"><span class="n">6</span>Deterministic first: the check catalogue</h2>
-<p>A model should never be asked a question that code can answer exactly. Before any model call, 179 deterministic checks
+<p>A model should never be asked a question that code can answer exactly. Before any model call, 197 deterministic checks
 judge every server and every firewall. They cost nothing, they run in under a second a server, and they are the floor
 the product stands on with the AI switched off.</p>
 <h3 id="61-one-contract-for-every-check">6.1 One contract for every check</h3>
@@ -977,7 +978,7 @@ condition that an answer can cross off. This is how an engineer teaches a junior
 stops a tool from crying wolf.</p>
 <p>Every check ships with labelled examples and must pass a proof of its own contract before it may join the catalogue.</p>
 <h3 id="62-the-server-checks">6.2 The server checks</h3>
-<p>117 checks in 18 families:</p>
+<p>135 checks in 20 families:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -989,32 +990,32 @@ stops a tool from crying wolf.</p>
 <tbody>
 <tr>
 <td>Identity</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
 <td>Domain administrators past a sane count, kerberoastable service accounts, unconstrained delegation beyond the controllers, LDAP signing not required, replication failing from a partner</td>
 </tr>
 <tr>
 <td>Updates</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 <td>A reboot flag that survived a restart, an operating system past extended support or inside an Extended Security Update year, patching stalled</td>
 </tr>
 <tr>
 <td>Hardening</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 <td>WinRM accepting Basic authentication, a wildcard trusted-hosts list, legacy protocols and their cryptography</td>
 </tr>
 <tr>
 <td>Roles</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 <td>Hyper-V replicas set to start with the host, checkpoints left behind, a DHCP scope nearly out of addresses, a failover relationship out of its normal state</td>
 </tr>
 <tr>
 <td>The fault library</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">11</td>
 <td>Signatures generalized from real engagements: a clock with no reliable source, a domain controller on its hypervisor's time</td>
 </tr>
 <tr>
 <td>Directory</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
 <td>The Kerberos service account without modern keys, a controller's address outside every directory subnet</td>
 </tr>
 <tr>
@@ -1039,7 +1040,7 @@ stops a tool from crying wolf.</p>
 </tr>
 <tr>
 <td>Listeners</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
 <td>Remote Desktop with Network Level Authentication off, the host firewall off on the profile a domain server uses</td>
 </tr>
 <tr>
@@ -1049,7 +1050,7 @@ stops a tool from crying wolf.</p>
 </tr>
 <tr>
 <td>Network</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
 <td>A domain machine asking a public resolver, an adapter on a link-local address</td>
 </tr>
 <tr>
@@ -1059,8 +1060,13 @@ stops a tool from crying wolf.</p>
 </tr>
 <tr>
 <td>Protection</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
 <td>Nothing providing real-time protection (Defender standing down for another product is not the finding)</td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td style="text-align: right;">3</td>
+<td>An unsupported Exchange server still in the organization, an expired certificate still bound to its services, Extended Protection off.</td>
 </tr>
 <tr>
 <td>Shares</td>
@@ -1071,6 +1077,11 @@ stops a tool from crying wolf.</p>
 <td>Exposure</td>
 <td style="text-align: right;">2</td>
 <td>What the internet actually reaches on this server, from the one exposure path (section 7.4)</td>
+</tr>
+<tr>
+<td>Licensing</td>
+<td style="text-align: right;">2</td>
+<td>Windows not activated, updates newer than extended support with no Extended Security Update licence.</td>
 </tr>
 <tr>
 <td>Event logs</td>
@@ -1278,9 +1289,13 @@ notes in the engineer's copy and names the 270 passes under what is right.</p>
 <h3 id="73-posture-a-reader-can-explain">7.3 Posture a reader can explain</h3>
 <p>Every firewall check belongs to one of five domains: what answers the internet (Exposure), who gets in and how
 (Access), what the Firebox looks inside (Inspection), the tunnels (VPN), and keeping the box (Operations). A rule that
-fired costs its points in its domain. A domain scores 100 less its points. <strong>The posture is the worst domain</strong>, which
-tells the reader why in one word. Only faults count: an affirmed control, an undetermined answer and a not-applicable
-one cost nothing. Each finding also carries its MITRE ATT&amp;CK technique and tactic, with revoked techniques mapped to
+fired costs its points in its domain. A domain starts at 100 and halves for every 60 points, so no domain falls to
+zero and a Firebox with many findings still shows which domain is worst. <strong>The posture is the worst domain</strong>, which
+tells the reader why in one word, <strong>and an open Critical finding caps it at 24</strong>, inside the Critical band. Only faults
+count: an affirmed control, an undetermined answer and a not-applicable one cost nothing. The site audit scores its
+areas the same way, and each audit prints how its number is counted. Until v9.0.4 a domain was 100 less its points.
+Measured over the 41 site audits the release was proved on, twelve of them then stood at zero, and a zero says
+nothing about which area is worst (section 14.8). Each finding also carries its MITRE ATT&amp;CK technique and tactic, with revoked techniques mapped to
 the ones that replaced them.</p>
 <h3 id="74-exposure-is-a-path-not-a-port">7.4 Exposure is a path, not a port</h3>
 <p>This is the pillar's center. A port scan tells you a port is open. An engineer needs to know what the open port
@@ -1683,7 +1698,7 @@ process died half way resumes where it was, with whatever was in flight marked a
 waiting on a check's output simply goes on when the output is in. And no database write is ever held open while a
 rung works. This is what made "kill the process in the middle of a model call" a test that passes.</p>
 <p><strong>Before any rung that spends,</strong> the engine asks the AI switches (the office, the function, the client) and the
-ceilings: $3.00 a question, $8.00 a run. A rung that is refused is recorded as skipped, with the reason, and the
+ceilings: $3.00 a question, $8.00 a run, and $0.25 a server for a client's audit of 33 servers or more. A rung that is refused is recorded as skipped, with the reason, and the
 question climbs past it, ending with the engineer when nothing else may try.</p>
 <p><strong>One door for all of it.</strong> Every piece of AI work waits at one scheduler with four lanes:</p>
 <div class="tw"><table>
@@ -2111,14 +2126,14 @@ an exact one-sided bound on the error rate so a high figure is never claimed fro
 </tr>
 <tr>
 <td>Ceilings enforced in code</td>
-<td>$3.00 a question, $8.00 a run</td>
+<td>$3.00 a question; $8.00 a run, or $0.25 a server for a client's audit of 33 servers or more</td>
 </tr>
 </tbody>
 </table></div>
 <p>A watch round that nobody is waiting on is sent as one batch at half price and answered within hours. Its parts are
 recorded exactly as sent, so the answers are read against the lines that were asked and never against a later plan.</p>
 <p>Every AI path was first proved against a local stand-in that speaks the provider's protocol and costs nothing. Real
-spend came only after, in fifteen measured runs, each with its question and its scoring written down before it ran.
+spend came only after, in measured runs, fifteen of them before v9.0.0 shipped, each with its question and its scoring written down before it ran.
 A run with no question it could change the answer to is not a run worth paying for.</p>
 <hr />
 <figure class="fig" id="fig-cost"><div class="scroll"><svg viewBox="0 0 960 340" role="img" aria-label="What each step costs"><text x="24" y="34" class="fl" text-anchor="start">Measured on real runs, in dollars</text><text x="936" y="34" class="fl" text-anchor="end">ceilings in code: $3.00 a question, $8.00 a run</text><text x="456" y="66" class="ft" text-anchor="end">One whole read of a large server, live (224,423 tokens in)</text><rect x="470" y="57" width="308.56" height="10" rx="2" style="fill:#3987e5"/><text x="788.56" y="66" class="fn" text-anchor="start">$2.03</text><text x="456" y="94" class="ft" text-anchor="end">The same kind of read by half-price batch, a server</text><rect x="470" y="85" width="147.44" height="10" rx="2" style="fill:#3987e5"/><text x="627.44" y="94" class="fn" text-anchor="start">$0.97</text><text x="456" y="122" class="ft" text-anchor="end">Three servers&#x27; write-ups read across</text><rect x="470" y="113" width="220.4" height="10" rx="2" style="fill:#3987e5"/><text x="700.4" y="122" class="fn" text-anchor="start">$1.45</text><text x="456" y="150" class="ft" text-anchor="end">A second look at a small server</text><rect x="470" y="141" width="188.48" height="10" rx="2" style="fill:#3987e5"/><text x="668.48" y="150" class="fn" text-anchor="start">$1.24</text><text x="456" y="178" class="ft" text-anchor="end">A client&#x27;s fix catalogue, first time (42 fixes, 312 findings placed)</text><rect x="470" y="169" width="83.6" height="10" rx="2" style="fill:#3987e5"/><text x="563.6" y="178" class="fn" text-anchor="start">$0.55</text><text x="456" y="206" class="ft" text-anchor="end">Filing one read into typed items</text><rect x="470" y="197" width="59.28" height="10" rx="2" style="fill:#3987e5"/><text x="539.28" y="206" class="fn" text-anchor="start">$0.39</text><text x="456" y="234" class="ft" text-anchor="end">One fix written whole</text><rect x="470" y="225" width="18.24" height="10" rx="2" style="fill:#3987e5"/><text x="498.24" y="234" class="fn" text-anchor="start">$0.12</text><text x="456" y="262" class="ft" text-anchor="end">The decision model, 974 typed gradings</text><rect x="470" y="253" width="6.08" height="10" rx="2" style="fill:#3987e5"/><text x="486.08" y="262" class="fn" text-anchor="start">$0.04</text><text x="456" y="290" class="ft" text-anchor="end">Both audits&#x27; words (a firewall and a 23-server site)</text><rect x="470" y="281" width="346.56" height="10" rx="2" style="fill:#3987e5"/><text x="826.56" y="290" class="fn" text-anchor="start">$2.28</text><line x1="470" y1="46" x2="470" y2="302" class="hl"/><text x="456" y="320" class="ft" text-anchor="end">Every deterministic check, path, control and the funnel</text><text x="480" y="320" class="fn" text-anchor="start">$0</text></svg></div><figcaption>Each figure is read from the product&#x27;s own ledger of model calls, never recalled. The largest single read named a root cause that the checks and twenty smaller reads had not; its batch form costs half.</figcaption></figure>
@@ -2141,7 +2156,7 @@ servers at the branch whose clocks are seven minutes off the application's, a fi
 on D: with its shadow copies failing, and three servers that have waited eight days for a reboot. Nobody pressed
 anything.</p>
 <h3 id="step-2-what-code-knows-clean-run">Step 2. What code knows (clean run)</h3>
-<p>The 117 server checks and the firewall engine have already judged everything. On BR-DC01, the branch domain controller,
+<p>The server checks and the firewall engine have already judged everything. On BR-DC01, the branch domain controller,
 code raises seven findings: kerberoastable service accounts, LDAP signing not required, a DNS zone that accepts
 unauthenticated updates, stale computer accounts, LLMNR still answering, TLS 1.0 and 1.1 on by the operating system's
 default, and the operating system and directory sharing one volume. None of that is wrong. None of it explains why
@@ -2493,8 +2508,8 @@ of it. The log, the screen trail and the model calls carry the same action ID, s
 </tbody>
 </table></div>
 <p>These were measured on v9.0.0's release candidate. v9.0.1 changed four code paths, v9.0.2 the page stamp, the Job
-documents and the firewall's page, and v9.0.3 how the pages say what waits and how both audits word a value, each
-walked in its own build.</p>
+documents and the firewall's page, v9.0.3 how the pages say what waits and how both audits word a value, and v9.0.4
+what the audits read and how they score, each walked in its own build.</p>
 <hr />
 <h2 id="14-how-it-was-proved"><span class="n">14</span>How it was proved</h2>
 <h3 id="141-five-kinds-of-evidence">14.1 Five kinds of evidence</h3>
@@ -2503,14 +2518,14 @@ walked in its own build.</p>
 <tr>
 <th>Evidence</th>
 <th>What it is</th>
-<th>At v9.0.3</th>
+<th>At v9.0.4</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>The suite</strong></td>
 <td>Tests by behavior, run in batches</td>
-<td>6,215 passed, 39 skipped, 0 failed, in 678 files</td>
+<td>6,434 passed, 39 skipped, 0 failed, in 689 files</td>
 </tr>
 <tr>
 <td><strong>Standing harnesses</strong></td>
@@ -2530,11 +2545,11 @@ walked in its own build.</p>
 <tr>
 <td><strong>The walk</strong></td>
 <td>The built program, from an empty folder, with real mouse input, pictured and read</td>
-<td>Every release, from an empty folder; v9.0.3's with the AI off and on, at desk and phone widths</td>
+<td>Every release, from an empty folder; v9.0.4's on a real fleet run of 215 machines, its audits read against the raw collection</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Why fewer tests than v8.</strong> The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,215
+<p><strong>Why fewer tests than v8.</strong> The v8 line carried 13,669 tests at v8.3.2, its last release. v9 carries 6,434
 because it is a different build: one schema, eleven layers with imports one way, and one reader per source, so each
 test exercises a real path through more of the system. Tests that only read source text were retired by the ratchet in
 section 14.2. The proof that the rebuild lost nothing is the 140-ability ledger, not the test count: every v8 capability
@@ -2546,7 +2561,7 @@ evidence. Both run; neither is trusted alone; and a person still looks at the sc
 <p>Tests count things that should never grow: imports that go up the layers, database connections opened outside the
 store, model calls outside the one client, threads outside the scheduler, scripts inside Python strings, files past
 their ceiling, tests that read source text instead of exercising behavior. A count may fall. It may never rise. When
-one falls, its baseline is lowered in the same commit. This is how a 139,000-line code base written quickly stays one
+one falls, its baseline is lowered in the same commit. This is how a 144,000-line code base written quickly stays one
 that can be changed.</p>
 <p>A separate ledger lists 140 abilities, every capability of the previous major version and every layer of the harness
 study, each with where it lives now and how it was proved. A test fails if a row's home disappears. The rebuild could
@@ -2709,6 +2724,78 @@ error.</p>
 <p>The lesson is narrower than v9.0.1's. A test that holds a rule is only as wide as the pattern it looks for: mine
 looked for one cell, and the defect sat inside a sentence. Measuring every client's rendered copy found in an hour
 what a passing test had hidden for three releases.</p>
+<h3 id="148-v904-a-client-engineers-twelve-points">14.8 v9.0.4: a client engineer's twelve points</h3>
+<p>v9.0.4 was released on 9 December. It is the first release driven by someone else's reading. An engineer at a client
+read a site audit made with v9.0.3 and sent twelve points of feedback. I traced each to the line of code that caused
+it, and all twelve held. Eight are fixed in this release; the other four are open and named in its
+notes. Some of what the eight were:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A server's patch date was its newest installed package of any kind</td>
+<td>The reader took the newest package, and a tool's own package is not a patch</td>
+<td>Unpatched and unsupported are judged on the newest update Windows marks as a security update, and the audit says which record the date came from</td>
+</tr>
+<tr>
+<td>A program's own share was counted as a data share</td>
+<td>A share a role makes for itself was missing from the list of such shares</td>
+<td>A share under a program's own folder is the program's; that corrects a protocol finding's severity, the server's profile and its move plan</td>
+</tr>
+<tr>
+<td>A server's local password policy was printed as if it were the domain's, with two of its values "not captured"</td>
+<td>The reader kept four of the policy's keys, and the table never said whose policy it showed</td>
+<td>The reader keeps them all, and every policy table says whose policy it is</td>
+</tr>
+<tr>
+<td>The domain's built-in Administrator was called a service account</td>
+<td>It carries a service principal name, and the check knew an account only by that</td>
+<td>The account is known by its identifier; a privileged account with a service principal name is Critical</td>
+</tr>
+<tr>
+<td>A sentence said a server answered the internet, with no evidence for it</td>
+<td>A check's fixed text assumed it, and the model's words repeated it</td>
+<td>No sentence makes the claim without a way in through a firewall, a public address or Windows' own connectivity; a sentence of the model's that makes it where the finding's reach is inside is dropped by code</td>
+</tr>
+<tr>
+<td>"1 servers", "1 points"</td>
+<td>A noun's plural was typed into the template</td>
+<td>One filter says a count in the count's own form; a test renders every document with counts of one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fixing twelve lines would have left the same mistakes waiting in other checks. Each defect belonged to a class: a
+date taken from the wrong record, a role's own object judged as user data, a claim with no evidence, a local value
+labelled as the domain's, a vendor missing from a list, a fixed plural. So each class was swept across every check, on
+four real data sets. Before any code changed, every audit the program could make was frozen: two sets of site audits,
+two fleets held as answer keys and 37 Fireboxes. Each change wrote down which findings it expected to move. After it,
+the difference against the frozen audits had to match that prediction, and a line nobody had predicted stopped the
+work until it was explained.</p>
+<p>The score changed for the same reason (section 7.3). A domain that lost a point for a point reached zero on any estate
+with enough findings, and twelve of 41 site audits stood there. An area now halves for every 60 points, and an open
+Critical finding caps the posture at 24. No finding moved with the scale. The number did, so the notes say plainly
+that a posture printed by v9.0.3 is not comparable with one printed by v9.0.4.</p>
+<p>The release's own proof found four more defects, each fixed with a test: two counts of one that kept a plural, which only a real
+fleet's values showed; the firewall vendor's release list, which had aged past its date and lacked builds released the day before; and a
+site audit that never
+named the roster's servers it held no capture of, because the roster's read had failed quietly on every audit made
+by the program since v9.0.3's second revision. The last one was found by walking the built program on a real fleet's run and
+reading its log.</p>
+<p>The suite (6,434 passed, 39 skipped, none failed, in 689 files) and the standing harnesses ran on the final code. The
+built program was opened over v9.0.3's data, then run from an empty folder: a real roster and the fleet run dragged
+in, two site audits and a firewall audit made by its own buttons with the AI off and read against the raw
+collection. On the real model, code's check of what the model wrote kept 452 of 452 fields over three audits: a
+15-server fleet's, the one-server audit the feedback was about, and a firewall's. The release gate passed five of five before
+<code>main</code> moved.</p>
+<p>Two lessons. The unit to fix is the class, not the line: each of the twelve points was one line of an audit, and
+each was an instance of a mistake that lived in other checks. And a reader outside the build found in one audit what
+two reviews of mine had not, because that reader knew what the server was.</p>
 <hr />
 <h2 id="15-how-it-was-built"><span class="n">15</span>How it was built</h2>
 <p>I built NinjaToolKit with Claude as an engineering partner, and the way that partnership is run is as much a part of
@@ -2722,7 +2809,7 @@ cannot be reversed: a merge, a tag, a release, a change to a prompt, a paid call
 <li><strong>A plan before building.</strong> Every phase starts as a written plan that I approve, with the effects an engineer will
   see named in advance. Work outside an approved plan does not happen.</li>
 <li><strong>A durable project record.</strong> The position, my standing rulings and the design law live in the repository, not in a
-  conversation, so decisions survive context limits and model changes. 112 numbered decisions; 38 research files.</li>
+  conversation, so decisions survive context limits and model changes. 115 numbered decisions; 39 research files.</li>
 <li><strong>Every outside fact is fetched again before it enters code.</strong> A version, an API's shape, a limit or a price is
   read from its source on the day it is used, pinned, and the read is named in the commit.</li>
 <li><strong>Ledgers move in the same commit as the code.</strong> A finding is marked fixed in the commit that fixes it. There is
@@ -2792,7 +2879,7 @@ code, and a person has to stay in control of everything that touches production.
 </tr>
 <tr>
 <td><strong>Systems administration</strong></td>
-<td>117 server checks drawn from real diagnostic work across Active Directory, DNS, DHCP, Hyper-V, file services, patching, hardening and backup. A 4,165-line PowerShell collector. An agent that runs as SYSTEM, reads through the Windows API and starts no process. An install script with a dry run, a locked-down data folder, a boot task and scoped firewall rules. Nightly verified backups, a support bundle, and soak, load and kill tests.</td>
+<td>135 server checks drawn from real diagnostic work across Active Directory, DNS, DHCP, Hyper-V, file services, patching, hardening and backup. A 4,165-line PowerShell collector. An agent that runs as SYSTEM, reads through the Windows API and starts no process. An install script with a dry run, a locked-down data folder, a boot task and scoped firewall rules. Nightly verified backups, a support bundle, and soak, load and kill tests.</td>
 </tr>
 </tbody>
 </table></div>
@@ -2940,6 +3027,9 @@ code, and a person has to stay in control of everything that touches production.
 </tr>
 </tbody>
 </table></div>
+<hr />
+<p><strong>Contact.</strong> Ryan Haig: <a href="https://linkedin.com/in/rytuality">linkedin.com/in/rytuality</a> and <a href="mailto:rytuality@gmail.com">rytuality@gmail.com</a>. A live walkthrough is available on request.</p>
+<p>© 2026 Ryan Haig. All rights reserved. WatchGuard, Firebox and Fireware are trademarks of WatchGuard Technologies, Inc.; Windows Server is a trademark of Microsoft; Claude is a trademark of Anthropic. This work is independent and is not endorsed by any of them.</p>
 </main>
 </div>
 <footer><span>Designed and built by Ryan Haig. Private company software; this study shows its architecture and method, and no client's data.</span><span>Set in Geist, under the SIL Open Font License.</span></footer>

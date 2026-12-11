@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NinjaToolKit v9: a case study by Ryan Haig</title>
-<meta name="description" content="A technical case study of NinjaToolKit v9.0.3: an AI harness that reads a whole server, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
+<meta name="description" content="A technical case study of NinjaToolKit v9.0.4: an AI harness that reads a whole server, holds every claim to the evidence in code, and brings each fix to an engineer's gate.">
 <link rel="stylesheet" href="assets/base.css">
 <style>
   .top { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; }
@@ -44,11 +44,15 @@
   .reel .go::before { content: ""; width: 0; height: 0; border: 7px solid transparent; border-left: 11px solid var(--gate); margin-right: -4px; }
   .reel .note { position: absolute; right: 28px; bottom: 26px; }
   footer { border-top: 1px solid var(--line); padding: 26px 40px 40px; color: var(--ink4); font-size: 13px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--line2); }
+  footer a:hover { color: var(--ink); }
+  footer .reach, footer .notice { flex-basis: 100%; }
   @media (max-width: 860px) {
     .top { padding: 16px 20px; } .top nav a:first-child { display: none; }
     .hero canvas { width: 100%; opacity: .38; } .hero::after { background: linear-gradient(180deg, rgba(8,8,10,.55), rgba(8,8,10,.86)); }
     .say { padding: 96px 20px 72px; } .key { display: none; }
     section.film { padding: 48px 20px 64px; } footer { padding: 22px 20px 32px; }
+    .reel .go { left: 20px; bottom: 16px; } .reel .note { left: 20px; right: auto; top: 16px; bottom: auto; }
   }
 </style>
 </head>
@@ -62,10 +66,10 @@
 <section class="hero">
   <canvas id="loom" aria-hidden="true"></canvas>
   <div class="say">
-    <div class="label">Case study, NinjaToolKit v9.0.3, November 2026</div>
+    <div class="label">Case study, NinjaToolKit v9.0.4, December 2026</div>
     <h1><span>A model reads the whole server.</span><span>Code holds it to the evidence.</span><span>An engineer decides every change.</span></h1>
     <p class="lede"><b>NinjaToolKit</b> is an audit and remediation platform for managed Windows Server estates and WatchGuard firewalls. I designed it, built it and released it: one self-contained program for a whole engineering team, its own agents on the servers, and a harness that takes one server from a first read to a fix that proves itself.</p>
-    <p class="proof">At the release: <span class="mono">139,481</span> lines of Python in eleven layers, <span class="mono">179</span> deterministic checks, <span class="mono">6,145</span> tests passing, <span class="mono">80,161</span> requests through a soak of two hours forty with no error, <span class="mono">318 of 318</span> audit fields kept by code's own check of what the model wrote, and every one of <span class="mono">1,923</span> value-carrying paths in 54 firewall exports accounted for.</p>
+    <p class="proof">At the release: <span class="mono">144,248</span> lines of Python in eleven layers, <span class="mono">197</span> deterministic checks, <span class="mono">6,434</span> tests passing, <span class="mono">80,161</span> requests through a soak of two hours forty with no error, <span class="mono">318 of 318</span> audit fields kept by code's own check of what the model wrote, and every one of <span class="mono">1,923</span> value-carrying paths in 54 firewall exports accounted for.</p>
     <div class="acts">
       <a class="pri" href="film/index.html">Watch the film<i>ten acts</i></a>
       <a class="label lnk" href="case-study/index.html">Read the case study</a>
@@ -90,6 +94,8 @@
 <footer>
   <span>Designed and built by Ryan Haig. The product is private company software; this case study shows its architecture and method, and no client's data.</span>
   <span>Set in Geist, under the SIL Open Font License.</span>
+  <span class="reach">Ryan Haig: <a href="https://linkedin.com/in/rytuality">linkedin.com/in/rytuality</a> and <a href="mailto:rytuality@gmail.com">rytuality@gmail.com</a>. A live walkthrough is available on request.</span>
+  <span class="notice">&copy; 2026 Ryan Haig. All rights reserved. WatchGuard, Firebox and Fireware are trademarks of WatchGuard Technologies, Inc.; Windows Server is a trademark of Microsoft; Claude is a trademark of Anthropic. This work is independent and is not endorsed by any of them.</span>
 </footer>
 
 <script src="assets/loom.js"></script>
