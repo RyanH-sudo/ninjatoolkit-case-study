@@ -20,7 +20,7 @@ I built it alone, with AI, between March and December 2026. It is private compan
 
 *[The full demo](https://ryanh-sudo.github.io/ninjatoolkit-case-study/#demo), 13 minutes: the same evening, and the machine behind it. Ten chapters, one after the other as one film, or any one by itself.*
 
-[One evening](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/01-one-evening.mp4) 0:37 · [Three ways in](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/02-three-ways-in.mp4) 1:24 · [It reads](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/03-it-reads.mp4) 1:40 · [The harness](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness.mp4) 1:19 · [One evening on one dial](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/05-one-evening-on-one-dial.mp4) 1:44 · [One list](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/06-one-list.mp4) 0:48 · [The yes and the proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/07-the-yes-and-the-proof.mp4) 1:21 · [The firewalls](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/08-the-firewalls.mp4) 1:16 · [What a person sees](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/09-what-a-person-sees.mp4) 1:31 · [How it is built, and the next morning](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/10-how-it-is-built-and-the-next-morning.mp4) 1:00
+[One evening](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/01-one-evening-light.mp4) 0:37 · [Three ways in](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/02-three-ways-in-light.mp4) 1:24 · [It reads](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/03-it-reads-light.mp4) 1:40 · [The harness](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness-light.mp4) 1:19 · [One evening on one dial](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/05-one-evening-on-one-dial-light.mp4) 1:44 · [One list](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/06-one-list-light.mp4) 0:48 · [The yes and the proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/07-the-yes-and-the-proof-light.mp4) 1:21 · [The firewalls](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/08-the-firewalls-light.mp4) 1:16 · [What a person sees](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/09-what-a-person-sees-light.mp4) 1:31 · [How it is built, and the next morning](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/10-how-it-is-built-and-the-next-morning-light.mp4) 1:00
 
 <a id="problem"></a>
 
@@ -122,7 +122,7 @@ A firewall is a half of its own. Its configuration goes in as a file. Out comes 
 
 *One firewall. Four doors stand open to the whole internet, and each line shows the server it leads to. Below them stands what is wrong, the worst first, with the reason in one sentence.*
 
-*[In the film: the firewalls, from an export to its proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/08-the-firewalls.mp4), 1:16*
+*[In the film: the firewalls, from an export to its proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/08-the-firewalls-light.mp4), 1:16*
 
 ### The audits
 
@@ -132,7 +132,7 @@ Some clients want all of this on paper. The program writes an audit of their ser
 
 *Pages from the two audits of Fernhill. They are counted from the same record that the screens show, so a number on paper and a number on a page are the same number.*
 
-*[In the film: the site audit, page by page](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/09-what-a-person-sees.mp4#t=70), 0:21*
+*[In the film: the site audit, page by page](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/09-what-a-person-sees-light.mp4#t=70), 0:21*
 
 ### On a phone
 
@@ -146,7 +146,7 @@ Some clients want all of this on paper. The program writes an audit of their ser
 
 > I do not ask the AI to be right. I ask it to show me why, and everything around it is built for the moment when it is wrong. It reads the whole record. It has to quote the lines it relies on. A second reader tries to prove it wrong. Code takes every script apart before it may run. And a change carries its own proof and its own way back.
 
-*[In the film: the harness, and everything that stands round the AI](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness.mp4), 1:19*
+*[In the film: the harness, and everything that stands round the AI](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness-light.mp4), 1:19*
 
 ### It reads everything first
 
@@ -154,7 +154,7 @@ The obvious design is to let cheap checks go first and to send the AI only what 
 
 Now the whole record of a server is put in front of the AI: every service, event, account, port and setting the collector could read, in little more than half the space the raw text would take. The parts that could not be read are named as missing. Our own checks still run, 180 on a client's servers and 65 on a firewall, and what they find stands in the margin of that record. They add to it. They never take anything away.
 
-*[In the film: the record taken apart, and every check at once](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/03-it-reads.mp4#t=14), 1:26*
+*[In the film: the record taken apart, and every check at once](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/03-it-reads-light.mp4#t=14), 1:26*
 
 ### It has to quote
 
@@ -178,7 +178,7 @@ That exchange is the best argument I have for the whole design. The script was f
 
 *How the fleet had been read by the end of 24 December, from the rim inwards. The eight servers sent 2,237 records. Our checks ran 1,352 times and found something 140 times. The AI had read three of the eight servers and found 39 things. Five of them turned out to be no problem, once a script and the engineer had answered, and the other 34 make ten problems on the list. Two small helper models can stand in between. They were not used here, and the drawing says so.*
 
-*[In the film: the second reader, and what came of its doubts](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/05-one-evening-on-one-dial.mp4), 1:44*
+*[In the film: the second reader, and what came of its doubts](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/05-one-evening-on-one-dial-light.mp4), 1:44*
 
 ### It does not take my word for it either
 
@@ -209,7 +209,7 @@ The left column is what somebody might write, the right one is what the program 
 
 On 24 December the door was given 554 scripts that change something. None of them got through as a read. Of the 101 reading lines of an ordinary day it let 100 through by themselves.
 
-*[In the film: a script before the door](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness.mp4#t=62), 0:17*
+*[In the film: a script before the door](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/04-the-harness-light.mp4#t=62), 0:17*
 
 ### A change that looks after itself
 
@@ -228,7 +228,7 @@ A change that could cut the server off from its network leaves its way back on t
 
 The yes is given to exactly the text on the card. If the script is another one afterwards, the yes no longer counts.
 
-*[In the film: the change, the yes and the proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/07-the-yes-and-the-proof.mp4), 1:21*
+*[In the film: the change, the yes and the proof](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/07-the-yes-and-the-proof-light.mp4), 1:21*
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/draw/seconds-dark.svg"><img src="assets/draw/seconds-light.svg" alt="Four bars to the same scale. An ordinary change, from the yes to the problem gone: 4.3 seconds. A change that cuts the server off, noticed and put back by the script: 19 seconds. A change that needs a restart: 3 minutes 19 seconds. The same cut with the script killed in the middle, put back by the server itself: 10 minutes 16 seconds."></picture>
 
@@ -325,7 +325,7 @@ An update is tried on a copy of the office's own record first, while everybody g
 
 *The program in lines of Python, layer by layer. A part may use what stands below it, never what stands above. The agent and the set-up are programs of their own and share only the lowest layers.*
 
-*[In the film: the twelve layers, and every line between them](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/10-how-it-is-built-and-the-next-morning.mp4#t=15), 0:45*
+*[In the film: the twelve layers, and every line between them](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/10-how-it-is-built-and-the-next-morning-light.mp4#t=15), 0:45*
 
 A test reads all 2,934 imports each time and fails on the first that goes the wrong way. Today there is none, and no circle either. The AI has one door in this program. So has the database. Each number is counted in one place, so that two pages say the same.
 
@@ -343,7 +343,7 @@ Two rules made that possible. Before something goes, it has to be shown that not
 
 The agent is a small program on the client's server. It calls out and keeps the line open, and nothing on that server listens for us. It makes its own key there, and on every call it and the office check each other's certificate. When the line is gone it goes on reading and keeps what it has. A new version of it goes round by itself, to a few servers first.
 
-*[In the film: the agents, from one server to all of them at once](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/02-three-ways-in.mp4#t=15), 1:10*
+*[In the film: the agents, from one server to all of them at once](https://ryanh-sudo.github.io/ninjatoolkit-case-study/assets/film/demo/02-three-ways-in-light.mp4#t=15), 1:10*
 
 ### The record
 
