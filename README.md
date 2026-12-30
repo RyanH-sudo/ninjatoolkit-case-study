@@ -43,4 +43,4 @@ Ryan Haig built it between 6 March and 29 December 2026 for the engineers of the
 
 ---
 
-© 2026 Ryan Haig. All rights reserved. WatchGuard, Firebox and Fireware are trademarks of WatchGuard Technologies, Inc.; Windows and Windows Server of Microsoft; Claude of Anthropic. This work is independent and is not endorsed by any of them.
+WatchGuard, Firebox and Fireware are trademarks of WatchGuard Technologies, Inc.; Windows and Windows Server of Microsoft; Claude of Anthropic. None of them has taken part in this work or endorses it.
