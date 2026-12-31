@@ -106,7 +106,7 @@ v8.3.0 had found were all fixed in the finished output. Its measured profile is 
 
 | | v8.3.1, measured |
 |---|---|
-| Ingest | 48 client organizations, 189 servers and 54 firewall exports ingested and judged in about a minute |
+| Ingest | 189 servers and 54 firewall exports ingested and judged in about a minute |
 | Deterministic reach | 56 server judges with their precision measured on the estate; a 52-check firewall engine mapped to 50 compliance controls (PCI DSS 4.0.1, CIS v8.1, NIST CSF 2.0, CMMC 2.0) |
 | Diagnosis accuracy | 40 of 47 open problems found in full, 4 in part, 3 missed, on eight unseen servers; no claim the keys ruled out |
 | Diagnosis cost and time | $3.56 to $5.81 a server; 16 to 25 minutes |

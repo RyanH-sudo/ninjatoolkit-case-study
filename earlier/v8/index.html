@@ -263,7 +263,7 @@ answer keys written from each server's own capture before each run:</p>
 </tr>
 <tr>
 <td>Time to first value</td>
-<td>From an empty folder, 48 clients, 189 servers and 54 firewall exports ingested and judged in about one minute</td>
+<td>From an empty folder, 189 servers and 54 firewall exports ingested and judged in about one minute</td>
 </tr>
 <tr>
 <td>Reach</td>
@@ -286,12 +286,11 @@ answer keys written from each server's own capture before each run:</p>
 </ul>
 <hr />
 <h2 id="2-context-and-role">2. Context and role</h2>
-<p><strong>The operator.</strong> A managed service provider runs the servers and firewalls of dozens of client organizations it does
+<p><strong>The operator.</strong> A managed service provider runs the servers and firewalls of the client organizations it does
 not own: Windows Server estates from 2012 R2 to 2025 with Active Directory, Exchange, SQL Server, Hyper-V and Remote
 Desktop roles, and WatchGuard firewalls at the perimeter. The engineering team works through a remote-management
 platform that can push a script to any managed machine and return what it printed.</p>
-<p><strong>The estate in this document.</strong> The newest collector capture covers 189 servers across 48 client organizations,
-from a roster of 234 managed devices. The firewall pillar holds 54 WatchGuard configuration exports from 37 devices.</p>
+<p><strong>The estate in this document.</strong> The newest collector capture covers 189 servers. The firewall pillar holds 54 WatchGuard configuration exports from 37 devices.</p>
 <p><strong>My role.</strong> I conceived, designed and built NinjaToolKit as a forward deployed engineer embedded with the team that
 uses it. I own the architecture, the domain judgment, the safety model and every release. I worked from the team's
 real data from the first day, walked every release in the built executable before it shipped, and scored the agents
@@ -617,7 +616,7 @@ first, with no model call.</p>
 <li>The judges and the firewall checks raise findings in one shared shape; findings of one type become one problem with
    one page; a problem found at two or more clients becomes a Global.</li>
 </ol>
-<p><strong>Outcome.</strong> From an empty folder, 48 clients, 234 devices, 189 servers and 37 firewalls were ingested and judged in
+<p><strong>Outcome.</strong> From an empty folder, 189 servers and 37 firewalls were ingested and judged in
 about one minute, with no machine unmatched. The 46 machines on the roster with no capture yet say whose they are and
 that the collector has not run on them.</p>
 <h3 id="72-diagnose-one-machine">7.2 Diagnose one machine</h3>
@@ -1722,7 +1721,7 @@ firewall's logs. A failed migration rolls back to its pre-migration state.</p>
 </tr>
 <tr>
 <td>Time to first value</td>
-<td>48 clients, 189 servers and 54 firewall exports ingested and judged in about one minute</td>
+<td>189 servers and 54 firewall exports ingested and judged in about one minute</td>
 </tr>
 <tr>
 <td>The console</td>

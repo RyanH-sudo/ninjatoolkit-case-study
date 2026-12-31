@@ -64,7 +64,7 @@ answer keys written from each server's own capture before each run:
 | Accuracy | On eight servers, 40 of 47 open problems found in full, 4 in part, 3 missed. None of the claims the keys ruled out was made. |
 | Evidence | Every deciding quote checked against the server's own output by code; 2 of 380 quoted spans across all the real Jobs were paraphrases |
 | Cost and time | A first diagnosis cost $3.56 to $5.81 a server (about $4.50 on average over nine servers) and took 16 to 25 minutes |
-| Time to first value | From an empty folder, 48 clients, 189 servers and 54 firewall exports ingested and judged in about one minute |
+| Time to first value | From an empty folder, 189 servers and 54 firewall exports ingested and judged in about one minute |
 | Reach | 56 deterministic server judges, a 52-check firewall engine mapped to 50 compliance controls, and a role checklist for seven server roles |
 | Reliability | v8.3.1 certified by eight layered walks of the built executable from an empty folder, 91 defects found and fixed before release; 13,709 tests passed; every page crawled with no script error; every agent failure mode ends in a stated, usable state |
 
@@ -81,13 +81,12 @@ Three design decisions define the system:
 
 ## 2. Context and role
 
-**The operator.** A managed service provider runs the servers and firewalls of dozens of client organizations it does
+**The operator.** A managed service provider runs the servers and firewalls of the client organizations it does
 not own: Windows Server estates from 2012 R2 to 2025 with Active Directory, Exchange, SQL Server, Hyper-V and Remote
 Desktop roles, and WatchGuard firewalls at the perimeter. The engineering team works through a remote-management
 platform that can push a script to any managed machine and return what it printed.
 
-**The estate in this document.** The newest collector capture covers 189 servers across 48 client organizations,
-from a roster of 234 managed devices. The firewall pillar holds 54 WatchGuard configuration exports from 37 devices.
+**The estate in this document.** The newest collector capture covers 189 servers. The firewall pillar holds 54 WatchGuard configuration exports from 37 devices.
 
 **My role.** I conceived, designed and built NinjaToolKit as a forward deployed engineer embedded with the team that
 uses it. I own the architecture, the domain judgment, the safety model and every release. I worked from the team's
@@ -368,7 +367,7 @@ first, with no model call.
 4. The judges and the firewall checks raise findings in one shared shape; findings of one type become one problem with
    one page; a problem found at two or more clients becomes a Global.
 
-**Outcome.** From an empty folder, 48 clients, 234 devices, 189 servers and 37 firewalls were ingested and judged in
+**Outcome.** From an empty folder, 189 servers and 37 firewalls were ingested and judged in
 about one minute, with no machine unmatched. The 46 machines on the roster with no capture yet say whose they are and
 that the collector has not run on them.
 
@@ -1208,7 +1207,7 @@ firewall's logs. A failed migration rolls back to its pre-migration state.
 |---|---|
 | Accuracy (October build) | Eight servers scored against keys written in advance: 40 of 47 found in full, 4 partly, 3 missed, no ruled-out claim made |
 | A first diagnosis (October build) | $3.56 to $5.81 a server, about $4.50 on average over nine; 16 to 25 minutes, median about 20 |
-| Time to first value | 48 clients, 189 servers and 54 firewall exports ingested and judged in about one minute |
+| Time to first value | 189 servers and 54 firewall exports ingested and judged in about one minute |
 | The console | A question $0.21 to $0.42 with the capture cached; a reviewed fix about $1.00; a 7,000-character time entry for a whole Job |
 | The firewall track | 21 issues from 59 findings for $0.24; a reviewed fix by hand for $2.07 |
 | Firewall findings | 2,173 across 54 exports in 8 seconds, each with its evidence and policy number |
